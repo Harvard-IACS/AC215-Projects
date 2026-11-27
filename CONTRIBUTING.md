@@ -1,0 +1,72 @@
+Each team publishes one page about its final project on this site. You add the page with a pull request. The teaching staff review it and merge it, and the site updates a few minutes after the merge.
+
+## What you need
+
+- A GitHub account. One teammate opens the pull request.
+- A cover image: 1200 × 675 pixels, PNG or JPG, under 1 MB.
+- Public links to your GitHub repository, demo video and slides.
+- Optional: [Quarto](https://quarto.org/docs/get-started/), to preview the page on your computer.
+
+## Steps
+
+1. **Fork this repository** on GitHub. If teammates will push to the same branch, add them as collaborators on your fork (*Settings → Collaborators*).
+
+2. **Clone your fork and create a branch:**
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/ac215-projects.git
+   cd ac215-projects
+   git checkout -b add-my-project
+   ```
+
+3. **Copy the template** into the folder for your course and term, for example `projects/ac215-fall-2026/`. Name your folder after your project, using lowercase letters, numbers and hyphens:
+
+   ```bash
+   cp -r _template projects/ac215-fall-2026/my-project
+   ```
+
+   If your term has no folder yet, ask the teaching staff.
+
+4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every `YOUR-...` placeholder.
+
+5. **Write the page.** Keep the section headings and replace the text under them. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own.
+
+6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
+
+7. **Commit, push and open a pull request** against `main` of the course repository:
+
+   ```bash
+   git add projects/ac215-fall-2026/my-project
+   git commit -m "Add My Project (AC215 Fall 2026)"
+   git push -u origin add-my-project
+   ```
+
+   On GitHub, open the pull request and tick every item in its checklist.
+
+8. **Wait for the check.** The *Check pull request* workflow checks your folder and builds the whole site. If it fails, select *Details*, read the error, fix it and push again. The pull request updates by itself.
+
+9. **Answer the review.** The teaching staff may ask for changes in the pull request. After they merge it, your page is live within a few minutes.
+
+To change your page later, open another pull request the same way.
+
+## Front matter fields
+
+| Field | Required | What to write |
+|-------|----------|---------------|
+| `title` | yes | The project name. |
+| `subtitle` | yes | One line that says what the project does. |
+| `description` | yes | Two or three sentences for the project card. |
+| `author` | yes | One entry per teammate, with `name`. Optional: `github` (your username) and `linkedin` (the part of your profile address after `linkedin.com/in/`). |
+| `categories` | yes | 3 to 5 tags. Reuse tags that other projects already use. |
+| `image` | yes | The file name of your cover image, for example `cover.png`. |
+| `image-alt` | yes | One sentence that describes the cover image for people who cannot see it. |
+| `other-links` | yes | Links to your code, demo video and slides. Change only the `href` lines, and delete an entry you do not have. |
+| `date` | no | Leave it out. Your page shows your term's showcase date. |
+
+## Rules
+
+- Change only files inside your project folder.
+- Keep every image under 1 MB. To shrink a large screenshot, export it as JPG or use a tool such as [Squoosh](https://squoosh.app).
+- Give every image alt text: `image-alt` for the cover and `fig-alt` for images in the page.
+- Code blocks are fine, but the site does not run code. Use plain code blocks that start with three backticks and the language name, such as `python`. Executable cells, where the language name is in braces, fail the check.
+- Do not include secrets, API keys, passwords, or private or personal data in the text, the code or the images.

@@ -1,0 +1,168 @@
+/*-- scss:defaults --*/
+
+// Colors. Changing $primary re-colors links, buttons and the home-page banner.
+$primary: #a51c30;  // Harvard crimson
+$body-color: #1f2328;
+$navbar-bg: #ffffff;
+$navbar-fg: #1f2328;
+$navbar-hl: $primary;
+$footer-bg: #f6f6f7;
+$title-banner-bg: $primary;
+$title-banner-color: #ffffff;
+
+// Fonts, loaded from Google Fonts.
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+
+.navbar {
+  border-bottom: 1px solid #e5e5e8;
+}
+
+.navbar-title {
+  font-weight: 700;
+}
+
+// Home-page banner: crimson to black cherry.
+.quarto-title-banner {
+  background: linear-gradient(120deg, $primary 0%, #2b0910 100%);
+}
+
+.quarto-title-banner .subtitle {
+  max-width: 44rem;
+}
+
+// Keeps a name such as "CSCI E-115" on one line: [CSCI E-115]{.nowrap}
+.nowrap {
+  white-space: nowrap;
+}
+
+// Project cards (term pages and the home page).
+.quarto-grid-item.card {
+  border: 1px solid #e5e5e8;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.quarto-grid-item.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(31, 35, 40, 0.12);
+}
+
+// Show the whole 16:9 cover at any card width (Quarto sets a fixed height inline).
+.quarto-grid-item p.card-img-top > img {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.quarto-grid-item .card-title {
+  font-weight: 700;
+}
+
+.quarto-grid-item .card-attribution {
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+// Tags: rounded, normal case, on cards and in the project page header.
+.quarto-grid-item .listing-categories .listing-category,
+#title-block-header .quarto-categories .quarto-category {
+  text-transform: none;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+// Project page header (_partials/title-metadata.html).
+#title-block-header.quarto-title-block .quarto-title-meta.project-meta {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.project-team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-team li {
+  margin-bottom: 0.2rem;
+}
+
+.project-author-link {
+  color: #6e7781;
+  margin-left: 0.4rem;
+}
+
+.project-author-link:hover {
+  color: $primary;
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0 1rem;
+  border-radius: 0.75rem;
+}
+
+// "Project links" box: Quarto's other-links, shown in the right margin.
+.quarto-other-links ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.quarto-other-links li a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba($primary, 0.35);
+  border-radius: 0.5rem;
+  color: $primary;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.quarto-other-links li a:hover {
+  background: $primary;
+  color: #ffffff;
+}
+
+// Phones: Quarto hides the right margin, and the project links with it. Show the
+// links (not the contents list) as a row of buttons at the end of project pages.
+@media (max-width: 767.98px) {
+  #quarto-margin-sidebar:has(.quarto-other-links) {
+    display: block;
+    position: static;
+    grid-column: body-content-start / body-content-end;
+    grid-row: content-bottom / page-bottom;
+    padding: 1.5rem 0 0;
+  }
+
+  #quarto-margin-sidebar nav[role="doc-toc"] {
+    display: block;
+  }
+
+  #quarto-margin-sidebar #toc-title,
+  #quarto-margin-sidebar #TOC > ul {
+    display: none;
+  }
+
+  #quarto-margin-sidebar .quarto-other-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #quarto-margin-sidebar .quarto-other-links li a {
+    margin-bottom: 0;
+  }
+
+  #title-block-header.quarto-title-block .quarto-title-meta.project-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}

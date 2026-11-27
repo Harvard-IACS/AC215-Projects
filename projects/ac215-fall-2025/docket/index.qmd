@@ -1,0 +1,75 @@
+---
+title: "Docket"
+subtitle: "Answers about city council decisions, with a citation for every claim"
+description: "A retrieval-augmented assistant that answers residents' questions about five years of city council meetings and cites the meeting and agenda item behind each answer."
+author:
+  - name: Ada Example
+    github: ada-example
+    linkedin: ada-example-sample
+  - name: Ben Sample
+    github: ben-sample
+  - name: Chloe Placeholder
+    github: chloe-placeholder
+    linkedin: chloe-placeholder-sample
+  - name: Diego Demo
+    github: diego-demo
+categories: [LLM, RAG, Vector search, Kubernetes]
+image: cover.jpg
+image-alt: "Docket cover: a stack of meeting documents next to a chat bubble."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/ac215-sample/docket
+  - text: Demo video
+    icon: play-btn
+    href: https://example.com/docket/demo-video
+  - text: Slides
+    icon: easel
+    href: https://example.com/docket/slides
+---
+
+## Problem
+
+Our city publishes every council agenda and set of minutes as a PDF: about 2,400 documents since 2021. A resident who wants to know when the council voted on the bike-lane plan has to know the meeting date and then read a 60-page PDF. Local reporters told us they repeat the same searches every week.
+
+Docket answers questions in plain language and links every claim to the meeting, page and agenda item it came from. If the minutes do not answer a question, Docket says so instead of guessing.
+
+## Data
+
+- 2,412 agendas and minutes (2021–2025), downloaded every week by a scraper that runs as a Cloud Run job.
+- 31,000 text chunks after PDF parsing. Each chunk keeps its meeting date, agenda item and page number.
+- 300 question–answer pairs that we wrote and checked by hand, used only for evaluation.
+
+The documents are public records. The evaluation set is versioned with DVC next to the code.
+
+## Approach
+
+We embed each chunk and store it in ChromaDB. For each question, the API retrieves 20 chunks, re-ranks them with a cross-encoder, and passes the top 6 to an LLM with an instruction to answer only from those chunks and to cite each one. A second, cheaper LLM call checks that every sentence of the answer has a citation. Answers that fail the check are generated again once.
+
+Embeddings alone handled ordinance numbers poorly, so we added keyword search (BM25) and merge the two result lists before re-ranking.
+
+## System architecture
+
+![The offline pipeline indexes new minutes every week. The online path retrieves, re-ranks and answers in about two seconds.](architecture.png){fig-alt="Diagram. Offline lane: scraper on Cloud Run, PDF parsing and chunking, embedding model, ChromaDB vector store on GKE. Online lane: residents use a Next.js frontend that calls a FastAPI RAG API on GKE, which queries the vector store."}
+
+Each component runs in its own container. When we merge to `main`, GitHub Actions runs the tests, builds the images and deploys them to GKE with Pulumi.
+
+## Results
+
+Measured on our 300 held-out questions:
+
+| Metric | Embeddings only | Hybrid search + re-ranking |
+|--------|-----------------|----------------------------|
+| Relevant chunk in top 6 | 71% | 88% |
+| Answers fully supported by citations | 79% | 94% |
+| Median response time | 1.4 s | 2.1 s |
+
+## Demo
+
+![Asking Docket about the bike-lane vote. Each citation opens the page of the minutes it came from.](app.png){fig-alt="Screenshot of the Docket web app: a question about a bike-lane vote, an answer, and three citation buttons with meeting dates and agenda items."}
+
+## What we learned
+
+- Most wrong answers came from retrieval, not from the LLM. Evaluating retrieval on its own saved us weeks.
+- Keeping page numbers in the chunk metadata made citations clickable and answers easy to check.
+- A small evaluation set checked by hand was worth more than a large generated one.

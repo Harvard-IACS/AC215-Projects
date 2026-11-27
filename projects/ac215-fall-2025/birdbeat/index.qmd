@@ -1,0 +1,66 @@
+---
+title: "BirdBeat"
+subtitle: "Identify backyard birds from a 10-second recording"
+description: "An audio classifier for 120 North American bird species, served from a phone-friendly web app and retrained every month as volunteers label new recordings."
+author:
+  - name: Esther Mock
+    github: esther-mock
+    linkedin: esther-mock-sample
+  - name: Farah Fictional
+    github: farah-fictional
+  - name: Gus Prototype
+    github: gus-prototype
+    linkedin: gus-prototype-sample
+categories: [Audio, Transfer learning, Vertex AI, Serverless]
+image: cover.jpg
+image-alt: "BirdBeat cover: a white audio waveform on a green background."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/ac215-sample/birdbeat
+  - text: Demo video
+    icon: play-btn
+    href: https://example.com/birdbeat/demo-video
+  - text: Slides
+    icon: easel
+    href: https://example.com/birdbeat/slides
+---
+
+## Problem
+
+Many people hear birds they cannot see. Identification apps work well for common species, but they are slow on older phones and rarely say how sure they are. We wanted a fast web app that returns the three most likely species with honest confidence scores, and that improves as volunteers label more recordings.
+
+## Data
+
+- 68,000 labeled clips of 120 species from public bird-song archives. We kept only clips with Creative Commons licenses.
+- 4,100 backyard recordings from 35 volunteers, labeled in our own labeling queue.
+- A Dataflow job cuts every clip to 10 seconds, resamples it to 32 kHz and converts it to a mel spectrogram.
+
+## Approach
+
+We fine-tuned a pretrained audio spectrogram model and compared it with a CNN trained from scratch. Pretraining mattered most for rare species: the model trained from scratch never predicted 14 of them. We calibrated the output probabilities with temperature scaling, so that "86%" means about what it says, and quantized the model to 8-bit integers to reduce start-up time on Cloud Run.
+
+## System architecture
+
+![A monthly pipeline retrains the model on all labeled clips. The web app sends each recording to a Cloud Run service.](architecture.png){fig-alt="Diagram. Offline lane: volunteer recordings, spectrograms from a Dataflow job, training on Vertex AI, Vertex AI model registry. Online lane: birders use a React web app that calls an inference service on Cloud Run, which loads the registered model."}
+
+The monthly Vertex AI pipeline evaluates each new model on a fixed test set and registers it only if top-1 accuracy does not drop.
+
+## Results
+
+| Metric | CNN from scratch | Fine-tuned, 8-bit |
+|--------|------------------|-------------------|
+| Top-1 accuracy | 71% | 87% |
+| Top-3 accuracy | 84% | 96% |
+| Model size | 21 MB | 88 MB |
+| Median response time | 0.4 s | 0.8 s |
+
+## Demo
+
+![The web app shows the three most likely species and how confident the model is.](app.png){fig-alt="Screenshot of the BirdBeat app: a waveform of a backyard recording and three predictions, Northern cardinal 86 percent, Tufted titmouse 8 percent, Carolina wren 3 percent."}
+
+## What we learned
+
+- Calibrated scores changed how volunteers used the app: they started labeling the low-confidence clips we needed most.
+- Cold starts dominated response time on Cloud Run until we kept one instance running during daytime hours.
+- Checking licenses took longer than we expected. We dropped 9,000 clips with unclear terms.

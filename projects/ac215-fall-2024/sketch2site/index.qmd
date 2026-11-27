@@ -1,0 +1,56 @@
+---
+title: "Sketch2Site"
+subtitle: "From a whiteboard sketch to an editable web page"
+description: "A fine-tuned vision-language model that converts photos of hand-drawn wireframes into short, clean HTML and CSS that designers can edit."
+author:
+  - name: Sven Template
+    github: sven-template
+    linkedin: sven-template-sample
+  - name: Tara Stub
+    github: tara-stub
+categories: [Vision-language, Fine-tuning, LLM, Serverless]
+image: cover.jpg
+image-alt: "Sketch2Site cover: a dashed hand-drawn layout, an arrow, and the same layout as solid page blocks."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/ac215-sample/sketch2site
+  - text: Demo video
+    icon: play-btn
+    href: https://example.com/sketch2site/demo-video
+  - text: Slides
+    icon: easel
+    href: https://example.com/sketch2site/slides
+---
+
+## Problem
+
+Designers often start a page on a whiteboard and then rebuild it by hand in code. General-purpose multimodal models can describe a sketch, but the HTML they write is long, uses inline styles and often puts elements in the wrong place. We wanted short, readable HTML that matches the layout of the sketch.
+
+## Data
+
+- 12,000 synthetic pairs. We rendered random layouts from a component library and redrew them in a hand-drawn style with a sketch filter.
+- 600 whiteboard photos drawn by 20 volunteers, each paired with HTML that our team wrote.
+
+## Approach
+
+We fine-tuned an open vision-language model, first on the synthetic pairs and then on the real photos. The output may use only a small set of HTML elements and utility classes, which keeps the code short. A post-processing step renders each output in a headless browser and rejects outputs that fail to render.
+
+## System architecture
+
+![Synthetic and real sketch pairs train the model. The editor sends each photo to a GPU service on Cloud Run.](architecture.png){fig-alt="Diagram. Offline lane: synthetic and real sketches, sketch-to-HTML pairs, fine-tuning a vision-language model, Hugging Face model registry. Online lane: designers use a Next.js editor that calls a generation API on Cloud Run with a GPU."}
+
+## Results
+
+On 120 real sketches that we did not use for training:
+
+| Metric | Prompted general model | Sketch2Site |
+|--------|-----------------------:|------------:|
+| Layout match (overlap of element boxes) | 0.52 | 0.78 |
+| Pages that render without fixes | 81% | 97% |
+| Median HTML length (lines) | 210 | 64 |
+
+## What we learned
+
+- Synthetic data got us most of the way. The 600 real photos closed the gap on messy handwriting.
+- Restricting the output vocabulary made the HTML both shorter and more accurate.

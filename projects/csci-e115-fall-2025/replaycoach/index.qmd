@@ -1,0 +1,58 @@
+---
+title: "ReplayCoach"
+subtitle: "Free-throw feedback from a phone video"
+description: "Pose estimation on a short phone video measures elbow angle, release height and follow-through, then compares each shot with the player's own best attempts."
+author:
+  - name: Uma Example
+    github: uma-example
+  - name: Victor Sample
+    github: victor-sample
+    linkedin: victor-sample-sample
+  - name: Wen Placeholder
+    linkedin: wen-placeholder-sample
+  - name: Xavier Demo
+    github: xavier-demo
+categories: [Computer vision, Pose estimation, Mobile, Kubernetes]
+image: cover.jpg
+image-alt: "ReplayCoach cover: a stick figure with body keypoints shooting a ball along a dotted arc toward a hoop."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/ac215-sample/replaycoach
+  - text: Demo video
+    icon: play-btn
+    href: https://example.com/replaycoach/demo-video
+  - text: Slides
+    icon: easel
+    href: https://example.com/replaycoach/slides
+---
+
+## Problem
+
+Young basketball players often practice free throws alone, with no coach to point out what changes between makes and misses. ReplayCoach analyzes a phone video of a free throw and compares the shot with the player's own successful shots.
+
+## Data
+
+- 3,400 free-throw videos from 41 volunteer players on high-school and club teams, recorded with consent. For players under 18, a parent also consented.
+- A make or miss label for every shot, and form ratings from two coaches for 600 shots.
+
+## Approach
+
+A pretrained 2D pose model finds 17 body keypoints in every frame. From the keypoints we compute the elbow angle at release, the release height, the knee bend and the length of the follow-through. For each player we build a profile from their made shots. The app highlights the measurements that differ most from that profile.
+
+## System architecture
+
+![Uploaded videos go through pose estimation and feature extraction. The app compares each new shot with the player's history in Firestore.](architecture.png){fig-alt="Diagram. Offline lane: phone video uploads, keypoint pose model, shot features from a Python job, player history in Firestore. Online lane: players use a React web app that calls an analysis API, FastAPI on GKE."}
+
+## Results
+
+| Metric | Value |
+|--------|------:|
+| Keypoint error compared with hand labels (pixels, 1080p video) | 7.9 |
+| Correlation with coach form ratings | 0.71 |
+| Analysis time per video | 4.2 s |
+
+## What we learned
+
+- Camera angle caused the largest errors, so the app now shows a framing guide before recording.
+- Players found comparisons with their own best shots more useful than comparisons with an ideal form.

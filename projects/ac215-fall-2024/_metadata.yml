@@ -1,0 +1,4 @@
+# Shared by every page in this folder. Project pages show "term" as the course and
+# "date" as the showcase date, unless a page sets its own date.
+term: "AC215 Fall 2024"
+date: 2024-12-11

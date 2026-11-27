@@ -1,0 +1,64 @@
+---
+title: "GreenRoute"
+subtitle: "Bike routes that trade a few minutes for cleaner air"
+description: "A routing service that forecasts street-level air pollution and suggests bike routes with lower exposure, usually for less than three extra minutes."
+author:
+  - name: Priya Fictional
+    github: priya-fictional
+    linkedin: priya-fictional-sample
+  - name: Quinn Prototype
+    github: quinn-prototype
+  - name: Rosa Draft
+    github: rosa-draft
+categories: [Geospatial, Forecasting, Kubernetes]
+image: cover.jpg
+image-alt: "GreenRoute cover: a white route line across a street grid on a green background."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/ac215-sample/greenroute
+  - text: Demo video
+    icon: play-btn
+    href: https://example.com/greenroute/demo-video
+  - text: Slides
+    icon: easel
+    href: https://example.com/greenroute/slides
+---
+
+## Problem
+
+Cyclists breathe more air per minute than drivers, and busy roads have much higher concentrations of fine particles (PM2.5). Route planners optimize for time or distance. GreenRoute answers a different question: how much cleaner can a route be if you accept a few extra minutes?
+
+## Data
+
+- Hourly PM2.5 readings from 140 low-cost sensors and 6 regulatory monitors, 2021–2024.
+- The street network from OpenStreetMap, with road type and traffic volume for each segment.
+- Hourly weather data.
+
+## Approach
+
+An XGBoost model forecasts PM2.5 for every street segment for the next three hours, from nearby sensor readings, road type, traffic and weather. Every 15 minutes, we write the forecast to a Redis cache as segment weights. The routing API runs a shortest-path search on a cost that combines travel time and exposure, and returns both the fastest and the cleanest route.
+
+## System architecture
+
+![Sensor data and the street graph feed a pollution forecast every 15 minutes. The routing API reads the latest exposure map from Redis.](architecture.png){fig-alt="Diagram. Offline lane: air-quality sensor API, OpenStreetMap street graph, XGBoost forecast, exposure map in GCS and Redis. Online lane: cyclists use a React and Leaflet map app that calls a routing API, FastAPI on GKE."}
+
+## Results
+
+Across 5,000 simulated trips in the city:
+
+| Metric | Fastest route | GreenRoute |
+|--------|--------------:|-----------:|
+| PM2.5 exposure (fastest route = 1.00) | 1.00 | 0.69 |
+| Median extra travel time | — | 2.6 min |
+
+The forecast error (RMSE) is 3.4 µg/m³ for the next hour.
+
+## Demo
+
+![The app shows the fastest route in gray and the cleaner route in green, with the change in exposure and travel time.](app.png){fig-alt="Screenshot of the GreenRoute map app: a gray fastest route and a green cleaner route, and a panel showing PM2.5 exposure minus 31 percent, extra time plus 3 minutes, distance 4.8 kilometers."}
+
+## What we learned
+
+- Low-cost sensors drift. Calibrating them against the regulatory monitors improved the forecast more than any change to the model.
+- Keeping the street graph in memory and the forecast in Redis kept route requests under 300 ms.

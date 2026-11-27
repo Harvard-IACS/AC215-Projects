@@ -1,0 +1,5 @@
+---
+title: "How to submit your project"
+---
+
+{{< include CONTRIBUTING.md >}}

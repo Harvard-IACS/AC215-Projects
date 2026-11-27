@@ -1,0 +1,53 @@
+project:
+  type: website
+  render:
+    - "*.qmd"   # README.md and CONTRIBUTING.md stay GitHub-only; _template/ is skipped (leading _)
+
+website:
+  title: "AC215 Student Projects"
+  description: "Production ML and LLM systems built by students in AC215 and CSCI E-115 at Harvard."
+  site-url: https://harvard-iacs.github.io/ac215-projects/
+  repo-url: https://github.com/Harvard-IACS/ac215-projects
+  open-graph: true
+  # Prototype only: delete this block, and the robots line under format, with the samples.
+  announcement:
+    content: "**Prototype.** Every project on this site is a fictional sample."
+    type: warning
+    icon: info-circle
+    dismiss: true
+    position: below-navbar
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Projects
+        menu:
+          # One entry per course and term, newest first.
+          - text: AC215 Fall 2025
+            href: projects/ac215-fall-2025/index.qmd
+          - text: CSCI E-115 Fall 2025
+            href: projects/csci-e115-fall-2025/index.qmd
+          - text: AC215 Fall 2024
+            href: projects/ac215-fall-2024/index.qmd
+      - text: About
+        href: about.qmd
+      - text: How to submit
+        href: submit.qmd
+    right:
+      - icon: github
+        href: https://github.com/Harvard-IACS/ac215-projects
+        aria-label: Source on GitHub
+  page-footer:
+    left: "AC215 and CSCI E-115 · Harvard University"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    toc: true
+    template-partials:
+      - _partials/title-metadata.html
+    include-in-header:
+      - text: '<meta name="robots" content="noindex">'  # prototype only: keeps search engines out
+    language:
+      other-links-title: "Project links"

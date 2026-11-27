@@ -1,0 +1,36 @@
+---
+title: "AC215 Student Projects"
+subtitle: "Production ML and LLM systems that students designed, built and deployed in AC215 and [CSCI E-115]{.nowrap} at Harvard."
+title-block-banner: true
+page-layout: full
+toc: false
+# Each new term, change the three lines marked "latest" (fall-2025 -> fall-2026).
+latest-term: "Fall 2025"                                     # latest
+listing:
+  - id: latest-term
+    contents: "projects/*-fall-2025/*/index.qmd"             # latest: AC215 and CSCI E-115
+    type: grid
+    grid-columns: 3
+    sort: title
+    fields: [image, title, author, description, categories]
+  - id: past-terms
+    contents:
+      - "projects/*/index.qmd"
+      - "!projects/*-fall-2025/index.qmd"                    # latest
+    type: grid
+    grid-columns: 3
+    sort: "date desc"
+    fields: [title, description]
+---
+
+## Latest term: {{< meta latest-term >}}
+
+::: {#latest-term}
+:::
+
+## Past terms
+
+::: {#past-terms}
+:::
+
+Project write-ups from 2021 to 2025 are also on the [Institute for Applied Computational Science publication on Medium](https://medium.com/institute-for-applied-computational-science).

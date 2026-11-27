@@ -1,0 +1,35 @@
+$-- Header block for project pages: team (with GitHub and LinkedIn icons), course, date
+$-- and cover image. It replaces Quarto's default title metadata on every page, but it
+$-- prints only on pages that list authors, so the home, term, About and submit pages
+$-- show no metadata. Students never edit this file.
+$--   author fields: name, github (username), linkedin (the part after linkedin.com/in/)
+$--   term and date: projects/<course-term>/_metadata.yml
+$if(by-author)$
+<div class="quarto-title-meta project-meta">
+  <div>
+    <div class="quarto-title-meta-heading">Team</div>
+    <div class="quarto-title-meta-contents">
+      <ul class="project-team">
+$for(by-author)$
+        <li>$it.name.literal$$if(it.metadata.github)$<a class="project-author-link" href="https://github.com/$it.metadata.github$" title="GitHub" aria-label="$it.name.literal$ on GitHub"><i class="bi bi-github"></i></a>$endif$$if(it.metadata.linkedin)$<a class="project-author-link" href="https://www.linkedin.com/in/$it.metadata.linkedin$" title="LinkedIn" aria-label="$it.name.literal$ on LinkedIn"><i class="bi bi-linkedin"></i></a>$endif$</li>
+$endfor$
+      </ul>
+    </div>
+  </div>
+$if(term)$
+  <div>
+    <div class="quarto-title-meta-heading">Course</div>
+    <div class="quarto-title-meta-contents"><p><a href="../index.html">$term$</a></p></div>
+  </div>
+$endif$
+$if(date)$
+  <div>
+    <div class="quarto-title-meta-heading">Showcase</div>
+    <div class="quarto-title-meta-contents"><p class="date">$date$</p></div>
+  </div>
+$endif$
+</div>
+$if(image)$
+<img class="project-cover" src="$image$" alt="$image-alt$">
+$endif$
+$endif$
