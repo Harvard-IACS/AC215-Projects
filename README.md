@@ -80,7 +80,8 @@ Two repository settings are worth knowing:
 
 1. Create `projects/<course>-<term>/` (for example `ac215-fall-2026`) with an
    `index.qmd` and a `_metadata.yml`: copy both from an earlier term, then change the
-   title, description, term name and showcase date.
+   title, description, term name, showcase date and `course-url` (the course website,
+   linked from the credit line on every project page).
 2. Add the term at the top of the *Projects* menu in `_quarto.yml`.
 3. In the home page `index.qmd`, change the three lines marked `# latest`.
 

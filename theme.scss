@@ -108,6 +108,12 @@ $headings-font-weight: 700;
   border-radius: 0.75rem;
 }
 
+// Course credit line under the cover image.
+.project-credit {
+  font-style: italic;
+  color: #57606a;
+}
+
 // "Project links" box: Quarto's other-links, shown in the right margin.
 .quarto-other-links ul {
   list-style: none;

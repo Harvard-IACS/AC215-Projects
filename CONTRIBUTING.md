@@ -62,6 +62,14 @@ To change your page after it is published, see [One team, one pull request](#one
   git checkout -b update-my-project
   ```
 
+## Course credit and links
+
+The site adds this line under the cover image of every project page, with a link to the course website. You do not type it. The course and term come from your term folder.
+
+> *This article was produced as part of the final project for Harvard's AC215 Fall 2026 course.*
+
+Put the links to your project's GitHub repository and to your video in `other-links`. Both are required. They appear in the *Project links* box beside your page, and at the end of the page on phones. Before you submit, open every link in a private browser window: a private repository, or a video shared only inside Harvard, shows readers an error.
+
 ## Front matter fields
 
 | Field | Required | What to write |
@@ -73,7 +81,7 @@ To change your page after it is published, see [One team, one pull request](#one
 | `categories` | yes | 3 to 5 tags. Reuse tags that other projects already use. |
 | `image` | yes | The file name of your cover image, for example `cover.png`. |
 | `image-alt` | yes | One sentence that describes the cover image for people who cannot see it. |
-| `other-links` | yes | Links to your code, demo video and slides. Change only the `href` lines, and delete an entry you do not have. |
+| `other-links` | yes | Links to your GitHub repository and your video (both required), and to your slides. Change only the `href` lines, and delete *Slides* if you have none. |
 | `date` | no | Leave it out. Your page shows your term's showcase date. |
 
 ## Rules

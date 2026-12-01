@@ -21,7 +21,8 @@ categories: [LLM, RAG, Kubernetes]
 image: cover.png
 image-alt: "YOUR-ALT-TEXT: one sentence that describes the cover image."
 # Links for the "Project links" box. Keep text and icon, replace each href.
-# Delete an entry you do not have. Links must be public (no sign-in).
+# The GitHub repository and video links are required; delete Slides if you have none.
+# Every link must open without signing in.
 other-links:
   - text: Code on GitHub
     icon: github

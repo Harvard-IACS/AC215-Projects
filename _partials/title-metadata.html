@@ -3,7 +3,7 @@ $-- and cover image. It replaces Quarto's default title metadata on every page, 
 $-- prints only on pages that list authors, so the home, term, About and submit pages
 $-- show no metadata. Students never edit this file.
 $--   author fields: name, github (username), linkedin (the part after linkedin.com/in/)
-$--   term and date: projects/<course-term>/_metadata.yml
+$--   term, course-url and date: projects/<course-term>/_metadata.yml
 $if(by-author)$
 <div class="quarto-title-meta project-meta">
   <div>
@@ -31,5 +31,10 @@ $endif$
 </div>
 $if(image)$
 <img class="project-cover" src="$image$" alt="$image-alt$">
+$endif$
+$if(course-url)$
+$if(term)$
+<p class="project-credit">This article was produced as part of the final project for Harvard’s <a href="$course-url$">$term$</a> course.</p>
+$endif$
 $endif$
 $endif$
