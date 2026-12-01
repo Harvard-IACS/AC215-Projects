@@ -18,8 +18,6 @@ website:
           # This site's terms, newest first: add each new term at the top.
           - text: AC215 Fall 2026
             href: projects/ac215-fall-2026/index.qmd
-          - text: CSCI E-115 Fall 2026
-            href: projects/csci-e115-fall-2026/index.qmd
           - text: "---"
           # Earlier years are on the IACS publication on Medium (they open in a new tab).
           - text: Earlier years on Medium

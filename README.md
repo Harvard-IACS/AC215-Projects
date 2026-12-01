@@ -31,13 +31,12 @@ submit.qmd                   "How to submit" page; shows CONTRIBUTING.md
 theme.scss                   colors, fonts, card and project-header styles
 _partials/title-metadata.html  project header: team with GitHub/LinkedIn icons, course, date, cover
 projects/
-  ac215-fall-2026/           one folder per course and term
+  ac215-fall-2026/           one folder per term, shared by AC215 and CSCI E-115
     _metadata.yml            term name, course-url and showcase date, shared by the folder
     index.qmd                term page: project cards with a tag filter
     <project>/               one folder per project, added by the team's pull request
       index.qmd              the write-up (front matter + text)
       cover.png              card and header image, plus other images used by the page
-  csci-e115-fall-2026/
 example/                     fictional example of a finished page, linked from How to submit
 _template/                   what students copy: index.qmd, cover.png, architecture.png
 CONTRIBUTING.md              student instructions
@@ -79,7 +78,7 @@ Two repository settings are worth knowing:
 
 ## Start a new term
 
-1. Create `projects/<course>-<term>/` (for example `ac215-fall-2026`) with an
+1. Create `projects/ac215-<term>/` (for example `ac215-fall-2027`) with an
    `index.qmd` and a `_metadata.yml`: copy both from an earlier term, then change the
    title, description, term name, showcase date and `course-url` (the course website,
    linked from the credit line on every project page).

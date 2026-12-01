@@ -1,6 +1,6 @@
 ---
 title: "AC215 Fall 2026"
-description: "Final projects from AC215, MLOps and LLMOps: Production AI Systems, Fall 2026."
+description: "Final projects from AC215 and CSCI E-115, MLOps and LLMOps: Production AI Systems, Fall 2026."
 page-layout: full
 listing:
   contents: "*/index.qmd"

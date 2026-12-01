@@ -8,7 +8,7 @@ toc: false
 latest-term: "Fall 2026"                                     # latest
 listing:
   - id: latest-term
-    contents: "projects/*-fall-2026/*/index.qmd"             # latest: AC215 and CSCI E-115
+    contents: "projects/*-fall-2026/*/index.qmd"             # latest
     type: grid
     grid-columns: 3
     sort: title

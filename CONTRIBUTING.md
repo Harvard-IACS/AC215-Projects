@@ -19,7 +19,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
    git checkout -b add-my-project
    ```
 
-3. **Copy the template** into the folder for your course and term, for example `projects/ac215-fall-2026/`. Name your folder after your project, using lowercase letters, numbers and hyphens:
+3. **Copy the template** into the folder for your term, for example `projects/ac215-fall-2026/`. AC215 and CSCI E-115 students use the same folder. Name your folder after your project, using lowercase letters, numbers and hyphens:
 
    ```bash
    cp -r _template projects/ac215-fall-2026/my-project
