@@ -47,7 +47,20 @@ Each team publishes one page about its final project on this site. You add the p
 
 9. **Answer the review.** The teaching staff may ask for changes in the pull request. After they merge it, your page is live within a few minutes.
 
-To change your page later, open another pull request the same way.
+To change your page after it is published, see [One team, one pull request](#one-team-one-pull-request).
+
+## One team, one pull request
+
+- One teammate forks the repository and opens the pull request. Teammates who also edit the page are added as collaborators on that fork (step 1) and push to the same branch.
+- To change your page while the pull request is open, push more commits to the same branch. The pull request and its check update by themselves. Do not open a second pull request: the check fails on a newer pull request that changes the same project folder as an open one.
+- A pull request may change only files in one project folder. To report a problem anywhere else on the site, open an issue.
+- To change your page after it is published, first update your fork: on your fork's GitHub page, select *Sync fork*. Then start a new branch from `main` and open a new pull request:
+
+  ```bash
+  git checkout main
+  git pull
+  git checkout -b update-my-project
+  ```
 
 ## Front matter fields
 

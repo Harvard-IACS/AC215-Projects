@@ -45,6 +45,7 @@ CONTRIBUTING.md              student instructions
   workflows/publish.yml      merge to main: render, deploy to GitHub Pages
 scripts/
   check_projects.py          checks folders, front matter, placeholders, image paths and sizes
+  check_pull_request.py      checks that a student pull request changes one project folder
   make_sample_images.py      draws the sample images; delete it with the samples
 ```
 
@@ -67,6 +68,10 @@ Two repository settings are worth knowing:
 ## Review a submission
 
 - The *Check pull request* run must pass.
+- A student pull request may change files in only one project folder. When two open pull
+  requests change the same folder, the check fails on the newer one. Close the newer one,
+  or ask the team to push its changes to the older one. If you close the older one
+  instead, re-run the newer one's check (*Re-run all jobs*).
 - To see the page before merging, either run `gh pr checkout <number>` and `quarto preview`,
   or download the `site-preview` artifact from the run's summary page and open `index.html`.
 - Confirm the checklist in the pull request, then merge. The site updates in a few minutes.

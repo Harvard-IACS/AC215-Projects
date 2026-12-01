@@ -8,6 +8,12 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
+
+# A new push to a pull request cancels the check still running for its older commits.
+concurrency:
+  group: check-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   check:
@@ -20,6 +26,14 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      # Skipped for repository collaborators and Harvard-IACS members (the teaching staff).
+      - name: Check that the pull request changes only one project folder
+        if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python scripts/check_pull_request.py
 
       - name: Check project folders, front matter and images
         run: |
