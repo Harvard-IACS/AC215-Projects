@@ -6,8 +6,9 @@ every pull request, and publishes the site to GitHub Pages after each merge to `
 
 Site: <https://harvard-iacs.github.io/ac215-projects/>
 
-**Prototype:** every project in `projects/` is a fictional sample, and a `noindex` tag
-keeps search engines out.
+The site starts with Fall 2026. Projects from 2021 to 2025 stay on the IACS publication
+on Medium, linked from the *Projects* menu and the home page. A `noindex` tag keeps
+search engines out until the first projects are published (see *Launch*).
 
 Students: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -23,20 +24,21 @@ Any Quarto from 1.8 on works. The workflows pin 1.11.9.
 ## Folder structure
 
 ```
-_quarto.yml                  site settings; navbar has one entry per course and term
-index.qmd                    home page: latest term's projects, then past terms
+_quarto.yml                  site settings; Projects menu: this site's terms, then Medium links
+index.qmd                    home page: latest term's projects, then earlier years
 about.qmd                    About page
 submit.qmd                   "How to submit" page; shows CONTRIBUTING.md
 theme.scss                   colors, fonts, card and project-header styles
 _partials/title-metadata.html  project header: team with GitHub/LinkedIn icons, course, date, cover
 projects/
-  ac215-fall-2025/           one folder per course and term
-    _metadata.yml            term name and showcase date, shared by every page in the folder
+  ac215-fall-2026/           one folder per course and term
+    _metadata.yml            term name, course-url and showcase date, shared by the folder
     index.qmd                term page: project cards with a tag filter
-    docket/                  one folder per project
+    <project>/               one folder per project, added by the team's pull request
       index.qmd              the write-up (front matter + text)
-      cover.jpg              card and header image
-      architecture.png       other images used by the page
+      cover.png              card and header image, plus other images used by the page
+  csci-e115-fall-2026/
+example/                     fictional example of a finished page, linked from How to submit
 _template/                   what students copy: index.qmd, cover.png, architecture.png
 CONTRIBUTING.md              student instructions
 .github/
@@ -46,7 +48,6 @@ CONTRIBUTING.md              student instructions
 scripts/
   check_projects.py          checks folders, front matter, placeholders, image paths and sizes
   check_pull_request.py      checks that a student pull request changes one project folder
-  make_sample_images.py      draws the sample images; delete it with the samples
 ```
 
 ## Deployment
@@ -82,14 +83,14 @@ Two repository settings are worth knowing:
    `index.qmd` and a `_metadata.yml`: copy both from an earlier term, then change the
    title, description, term name, showcase date and `course-url` (the course website,
    linked from the credit line on every project page).
-2. Add the term at the top of the *Projects* menu in `_quarto.yml`.
+2. Add the term at the top of the *Projects* menu in `_quarto.yml`, above the divider
+   and the Medium links.
 3. In the home page `index.qmd`, change the three lines marked `# latest`.
 
-## Remove the samples
+## Launch
 
-Delete the eight sample project folders under `projects/`, the `announcement` block and
-the robots `noindex` line in `_quarto.yml`, and `scripts/make_sample_images.py`. Keep the
-term folders you will use.
+Once the first projects are published, delete the robots `noindex` line in `_quarto.yml`
+so search engines can list the site.
 
 ## Why it is built this way
 

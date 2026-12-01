@@ -68,6 +68,14 @@ $headings-font-weight: 700;
   font-size: 0.9rem;
 }
 
+// A listing with no projects yet (a new term before its first merge) shows Quarto's
+// "no matches" message, worded by listing-page-no-matches in _quarto.yml. The home
+// page's list of this site's earlier terms stays silent while it is empty.
+.quarto-listing:not(#listing-past-terms):not(:has(.quarto-grid-item)) > .listing-no-matching {
+  display: block !important;
+  color: #6e7781;
+}
+
 // Tags: rounded, normal case, on cards and in the project page header.
 .quarto-grid-item .listing-categories .listing-category,
 #title-block-header .quarto-categories .quarto-category {

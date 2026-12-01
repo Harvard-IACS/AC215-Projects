@@ -29,7 +29,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every `YOUR-...` placeholder.
 
-5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own.
+5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own. The [example page](https://harvard-iacs.github.io/ac215-projects/example/) shows a finished page.
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 

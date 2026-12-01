@@ -28,6 +28,10 @@ other-links:
     href: https://example.com/docket/slides
 ---
 
+::: {.callout-note}
+This is a fictional example of a finished project page. The team, data and results are invented, and the links lead nowhere. On a real project page, a line under the cover image also credits the course.
+:::
+
 ## Problem
 
 Our city publishes every council agenda and set of minutes as a PDF: about 2,400 documents since 2021. A resident who wants to know when the council voted on the bike-lane plan has to know the meeting date and then read a 60-page PDF. Local reporters told us they repeat the same searches every week.

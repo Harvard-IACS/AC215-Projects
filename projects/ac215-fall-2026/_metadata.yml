@@ -1,6 +1,6 @@
 # Shared by every page in this folder. Project pages show "term" as the course,
 # link "course-url" (the course website) in their credit line, and show "date" as
 # the showcase date, unless a page sets its own date.
-term: "CSCI E-115 Fall 2025"
-course-url: https://harvard-iacs.github.io/2025-AC215/
-date: 2025-12-10
+term: "AC215 Fall 2026"
+course-url: https://harvard-iacs.github.io/2026-AC215/
+date: 2026-12-14

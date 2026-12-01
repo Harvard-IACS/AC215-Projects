@@ -1,6 +1,6 @@
 ---
-title: "AC215 Fall 2024"
-description: "Final projects from AC215, Fall 2024."
+title: "AC215 Fall 2026"
+description: "Final projects from AC215, MLOps and LLMOps: Production AI Systems, Fall 2026."
 page-layout: full
 listing:
   contents: "*/index.qmd"
@@ -13,4 +13,4 @@ listing:
   sort-ui: false
 ---
 
-Teams presented these projects at the AC215 showcase on December 11, 2024. Select a tag to filter the projects.
+Final projects from the AC215 showcase on December 14, 2026. Select a tag to filter the projects.

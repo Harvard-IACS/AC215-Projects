@@ -14,7 +14,7 @@ The students on each team are the authors of their page. Each page lists the tea
 
 ## Earlier projects
 
-Project write-ups from 2021 to 2025 are on the [Institute for Applied Computational Science publication on Medium](https://medium.com/institute-for-applied-computational-science).
+This site starts with the Fall 2026 projects. Project write-ups from 2021 to 2025 are on the [Institute for Applied Computational Science publication on Medium](https://medium.com/institute-for-applied-computational-science).
 
 ## Contact
 

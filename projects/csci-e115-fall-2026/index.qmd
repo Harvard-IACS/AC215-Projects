@@ -1,0 +1,16 @@
+---
+title: "CSCI E-115 Fall 2026"
+description: "Final projects from CSCI E-115, the Harvard Extension School section of AC215, Fall 2026."
+page-layout: full
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  grid-columns: 3
+  sort: title
+  fields: [image, title, author, description, categories]
+  categories: true
+  filter-ui: true
+  sort-ui: false
+---
+
+Final projects from the AC215 showcase on December 14, 2026. Select a tag to filter the projects.

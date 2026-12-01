@@ -4,11 +4,11 @@ subtitle: "Production ML and LLM systems that students designed, built and deplo
 title-block-banner: true
 page-layout: full
 toc: false
-# Each new term, change the three lines marked "latest" (fall-2025 -> fall-2026).
-latest-term: "Fall 2025"                                     # latest
+# Each new term, change the three lines marked "latest" (fall-2026 -> fall-2027).
+latest-term: "Fall 2026"                                     # latest
 listing:
   - id: latest-term
-    contents: "projects/*-fall-2025/*/index.qmd"             # latest: AC215 and CSCI E-115
+    contents: "projects/*-fall-2026/*/index.qmd"             # latest: AC215 and CSCI E-115
     type: grid
     grid-columns: 3
     sort: title
@@ -16,7 +16,7 @@ listing:
   - id: past-terms
     contents:
       - "projects/*/index.qmd"
-      - "!projects/*-fall-2025/index.qmd"                    # latest
+      - "!projects/*-fall-2026/index.qmd"                    # latest
     type: grid
     grid-columns: 3
     sort: "date desc"
@@ -28,9 +28,15 @@ listing:
 ::: {#latest-term}
 :::
 
-## Past terms
+## Earlier years
 
 ::: {#past-terms}
 :::
 
-Project write-ups from 2021 to 2025 are also on the [Institute for Applied Computational Science publication on Medium](https://medium.com/institute-for-applied-computational-science).
+Projects from 2021 to 2025 are on the [Institute for Applied Computational Science publication on Medium](https://medium.com/institute-for-applied-computational-science):
+
+- [AC215 Fall 2025](https://medium.com/institute-for-applied-computational-science/subpage/9381658f341a)
+- [CSCI E-115 Fall 2025](https://medium.com/institute-for-applied-computational-science/subpage/9082363eee32)
+- [AC215 Fall 2024](https://medium.com/institute-for-applied-computational-science/subpage/9e31bd06a007)
+- [AC215 Fall 2023](https://medium.com/institute-for-applied-computational-science/subpage/bbece13c165f)
+- [AC215 Fall 2021](https://medium.com/institute-for-applied-computational-science/subpage/d14c8b94ab56)

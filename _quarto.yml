@@ -9,26 +9,35 @@ website:
   site-url: https://harvard-iacs.github.io/ac215-projects/
   repo-url: https://github.com/Harvard-IACS/ac215-projects
   open-graph: true
-  # Prototype only: delete this block, and the robots line under format, with the samples.
-  announcement:
-    content: "**Prototype.** Every project on this site is a fictional sample."
-    type: warning
-    icon: info-circle
-    dismiss: true
-    position: below-navbar
   navbar:
     left:
       - text: Home
         href: index.qmd
       - text: Projects
         menu:
-          # One entry per course and term, newest first.
+          # This site's terms, newest first: add each new term at the top.
+          - text: AC215 Fall 2026
+            href: projects/ac215-fall-2026/index.qmd
+          - text: CSCI E-115 Fall 2026
+            href: projects/csci-e115-fall-2026/index.qmd
+          - text: "---"
+          # Earlier years are on the IACS publication on Medium (they open in a new tab).
+          - text: Earlier years on Medium
           - text: AC215 Fall 2025
-            href: projects/ac215-fall-2025/index.qmd
+            href: https://medium.com/institute-for-applied-computational-science/subpage/9381658f341a
+            target: _blank
           - text: CSCI E-115 Fall 2025
-            href: projects/csci-e115-fall-2025/index.qmd
+            href: https://medium.com/institute-for-applied-computational-science/subpage/9082363eee32
+            target: _blank
           - text: AC215 Fall 2024
-            href: projects/ac215-fall-2024/index.qmd
+            href: https://medium.com/institute-for-applied-computational-science/subpage/9e31bd06a007
+            target: _blank
+          - text: AC215 Fall 2023
+            href: https://medium.com/institute-for-applied-computational-science/subpage/bbece13c165f
+            target: _blank
+          - text: AC215 Fall 2021
+            href: https://medium.com/institute-for-applied-computational-science/subpage/d14c8b94ab56
+            target: _blank
       - text: About
         href: about.qmd
       - text: How to submit
@@ -48,6 +57,7 @@ format:
     template-partials:
       - _partials/title-metadata.html
     include-in-header:
-      - text: '<meta name="robots" content="noindex">'  # prototype only: keeps search engines out
+      - text: '<meta name="robots" content="noindex">'  # keeps search engines out; delete once the first projects are published
     language:
       other-links-title: "Project links"
+      listing-page-no-matches: "No project pages to show."
