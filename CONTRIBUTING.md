@@ -1,4 +1,4 @@
-Each team publishes one page about its final project on this site. You add the page with a pull request. The teaching staff review it and merge it, and the site updates a few minutes after the merge.
+Each team publishes one page about its final project on this site: a 600–800 word blog post that explains the project to a general audience. You add the page with a pull request. The teaching staff review it and merge it, and the site updates a few minutes after the merge.
 
 ## What you need
 
@@ -29,7 +29,7 @@ Each team publishes one page about its final project on this site. You add the p
 
 4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every `YOUR-...` placeholder.
 
-5. **Write the page.** Keep the section headings and replace the text under them. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own.
+5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own.
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 

@@ -37,7 +37,8 @@ other-links:
 
 <!--
 Write for a reader who has not taken the course: an employer, a future student, a
-user of your app. Keep the headings, replace the text, and delete these comments.
+user of your app, in 600-800 words. Keep the headings, replace the text, and delete
+these comments.
 Images go in this folder. Code blocks are fine, but the site does not run code.
 -->
 
