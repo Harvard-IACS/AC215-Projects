@@ -4,7 +4,7 @@ A [Quarto](https://quarto.org) website that shows the final projects from AC215 
 CSCI E-115. Each team adds its project page with a pull request. GitHub Actions checks
 every pull request, and publishes the site to GitHub Pages after each merge to `main`.
 
-Site: <https://harvard-iacs.github.io/ac215-projects/>
+Site: <https://harvard-iacs.github.io/AC215-Projects/>
 
 The site starts with Fall 2026. Projects from 2021 to 2025 stay on the IACS publication
 on Medium, linked from the *Projects* menu and the home page. A `noindex` tag keeps
@@ -51,7 +51,7 @@ scripts/
 
 ## Deployment
 
-The repository is `Harvard-IACS/ac215-projects` (public). GitHub Pages builds from
+The repository is `Harvard-IACS/AC215-Projects` (public). GitHub Pages builds from
 GitHub Actions (*Settings → Pages → Source: GitHub Actions*): every push to `main` runs
 *Publish site*, which renders the site and deploys it. To deploy again without a
 change, run `gh workflow run publish.yml`.
