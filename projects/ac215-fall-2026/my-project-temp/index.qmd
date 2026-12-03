@@ -26,13 +26,10 @@ image-alt: "Hello World: Hello World"
 other-links:
   - text: Code on GitHub
     icon: github
-    href: https://github.com/YOUR-ORG/YOUR-REPO
+    href: https://github.com/rashmibanthia/birdclef_2026
   - text: Demo video
     icon: play-btn
-    href: https://www.youtube.com/watch?v=YOUR-VIDEO-ID
-  - text: Slides
-    icon: easel
-    href: https://docs.google.com/presentation/d/YOUR-SLIDES-ID
+    href: https://www.youtube.com/watch?v=SsCI_mZZtJk
 # date: 2026-12-14   # optional; without it the page shows your term's showcase date
 ---
 
@@ -57,7 +54,7 @@ The models you trained, fine-tuned or called, and why you chose them. Include wh
 
 ## System architecture
 
-![One sentence that says what the diagram shows.](architecture.png){fig-alt="YOUR-ALT-TEXT: describe the diagram for people who cannot see it."}
+![One sentence that says what the diagram shows.](architecture.png){fig-alt="HW-ALT-TEXT: describe the diagram for people who cannot see it."}
 
 Describe each component: data pipeline, training, model serving, frontend, and how you deploy and update them (containers, Kubernetes, CI/CD).
 
@@ -65,11 +62,11 @@ Describe each component: data pipeline, training, model serving, frontend, and h
 
 | Metric | Baseline | Our system |
 |--------|----------|------------|
-| YOUR-METRIC | 0.00 | 0.00 |
+| HW-METRIC | 0.00 | 0.00 |
 
 ## Demo
 
-{{< video https://www.youtube.com/watch?v=YOUR-VIDEO-ID >}}
+{{< video https://youtu.be/SsCI_mZZtJk >}}
 
 ## What we learned
 
