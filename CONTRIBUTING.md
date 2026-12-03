@@ -25,9 +25,9 @@ Each team publishes one page about its final project on this site: a 600–800 w
    cp -r _template projects/ac215-fall-2026/my-project
    ```
 
-4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every `YOUR-...` placeholder.
+4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every placeholder: the sample title and names, and every word that starts with `YOUR-`. 
 
-5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` with your own. A diagram is optional; the template shows how to add one. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
+5. **Write the page.** Replace the text under each heading. The headings are a suggested outline: rename, add or remove sections as you need. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` with your own. A diagram is optional; the template shows how to add one. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 
@@ -51,7 +51,7 @@ To change your page after it is published, see [One team, one pull request](#one
 
 - One teammate forks the repository and opens the pull request.
 - To change your page while the pull request is open, push more commits to the same branch. The pull request and its check update by themselves. Do not open a second pull request: the check fails on a newer pull request that changes the same project folder as an open one.
-- A pull request may change only files in one project folder. To report a problem anywhere else on the site, open an issue.
+- A pull request may change only files in one project folder.
 - To change your page after it is published, first update your fork: on your fork's GitHub page, select *Sync fork*. Then start a new branch from `main` and open a new pull request:
 
   ```bash
@@ -85,7 +85,6 @@ Put the links to your project's GitHub repository and to your video in `other-li
 ## Rules
 
 - Change only files inside your project folder.
-- Keep every image under 1 MB. To shrink a large screenshot, export it as JPG or use a tool such as [Squoosh](https://squoosh.app).
+- Keep every image under 1 MB.
 - Give every image alt text: `image-alt` for the cover and `fig-alt` for images in the page.
-- Code blocks are fine, but the site does not run code. Use plain code blocks that start with three backticks and the language name, such as `python`. Executable cells, where the language name is in braces, fail the check.
 - Do not include secrets, API keys, passwords, or private or personal data in the text, the code or the images.
