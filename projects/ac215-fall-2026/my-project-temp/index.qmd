@@ -2,7 +2,7 @@
 # Copy this folder to projects/<course-term>/<your-project>/ and fill in every field.
 # The check on your pull request fails while any YOUR-... placeholder is left.
 
-title: "Hello World Project name"
+title: "Hello World "
 subtitle: "One line that says what the project does - Hello World subtitle"
 # Two or three sentences. This text appears on your project card.
 description: "This is a Hello World for Quarto site"
@@ -54,7 +54,7 @@ The models you trained, fine-tuned or called, and why you chose them. Include wh
 
 ## System architecture
 
-![One sentence that says what the diagram shows.](architecture.png){fig-alt="HW-ALT-TEXT: describe the diagram for people who cannot see it."}
+![One sentence that says what the diagram shows.](architecture.png){fig-alt="HW-alttext: describe the diagram for people who cannot see it."}
 
 Describe each component: data pipeline, training, model serving, frontend, and how you deploy and update them (containers, Kubernetes, CI/CD).
 
