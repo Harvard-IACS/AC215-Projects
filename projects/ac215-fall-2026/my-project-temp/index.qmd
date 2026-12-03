@@ -1,0 +1,77 @@
+---
+# Copy this folder to projects/<course-term>/<your-project>/ and fill in every field.
+# The check on your pull request fails while any YOUR-... placeholder is left.
+
+title: "Hello World "
+subtitle: "One line that says what the project does - Hello World subtitle"
+# Two or three sentences. This text appears on your project card.
+description: "This is a Hello World for Quarto site"
+# One entry per teammate. github and linkedin are optional; delete a line you do not want.
+#   github: rashmibanthia
+#   linkedin: the part of your profile address after linkedin.com/in/rashmibanthia
+author:
+  - name: Rashmi Banthia
+    github: rashmibanthia
+    linkedin: rashmibanthia
+
+# 3 to 5 tags. Reuse tags that other projects use, for example:
+# LLM, RAG, Fine-tuning, Computer vision, Audio, Time series, Forecasting, Kubernetes, Serverless
+categories: [LLM, RAG, Kubernetes]
+# Cover image in this folder: 1200 x 675 pixels, PNG or JPG, under 1 MB.
+image: cover.jpg
+image-alt: "Hello World: Hello World"
+# Links for the "Project links" box. Keep text and icon, replace each href.
+# The GitHub repository and video links are required; delete Slides if you have none.
+# Every link must open without signing in.
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/rashmibanthia/birdclef_2026
+  - text: Demo video
+    icon: play-btn
+    href: https://www.youtube.com/watch?v=SsCI_mZZtJk
+# date: 2026-12-14   # optional; without it the page shows your term's showcase date
+---
+
+<!--
+Write for a reader who has not taken the course: an employer, a future student, a
+user of your app, in 600-800 words. Keep the headings, replace the text, and delete
+these comments.
+Images go in this folder. Code blocks are fine, but the site does not run code.
+-->
+
+## Problem
+
+Who has this problem, and why it matters. Two or three short paragraphs.
+
+## Data
+
+Where the data comes from, how much there is, how you cleaned and versioned it, and under what license you use it.
+
+## Approach
+
+The models you trained, fine-tuned or called, and why you chose them. Include what you tried that did not work.
+
+## System architecture
+
+<!-- ![One sentence that says what the diagram shows.](architecture.png){fig-alt="HW-alttext: describe the diagram for people who cannot see it."} -->
+
+Describe each component: data pipeline, training, model serving, frontend, and how you deploy and update them (containers, Kubernetes, CI/CD).
+
+## Results
+
+| Metric | Baseline | Our system |
+|--------|----------|------------|
+| HW-METRIC | 0.00 | 0.00 |
+
+## Demo
+
+{{< video https://youtu.be/SsCI_mZZtJk >}}
+
+## What we learned
+
+- Two to four lessons that would help next year's teams.
+
+## Acknowledgments
+
+Mentors, data providers, and anyone else who helped.
