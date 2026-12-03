@@ -1,5 +1,6 @@
 ---
-title: "How to submit your project"
+title: "AC215 Student Projects - How to submit your blog"
+pagetitle: "How to submit your blog"
 ---
 
 {{< include CONTRIBUTING.md >}}
