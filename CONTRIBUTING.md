@@ -39,7 +39,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
    git push -u origin add-my-project
    ```
 
-   On GitHub, go to <https://github.com/Harvard-IACS/AC215-Projects> and open the pull request. Put an `x` in every box of its checklist, so that `[ ]` becomes `[x]`.
+   On GitHub, open the pull request. Put an `x` in every box of its checklist, so that `[ ]` becomes `[x]`.
 
 8. **Wait for the check.** The *Check pull request* workflow checks your folder and builds the whole site. If it fails, select *Details*, read the error, fix it and push again. The pull request updates by itself.
 
