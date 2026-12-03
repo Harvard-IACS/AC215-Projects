@@ -9,27 +9,25 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 ## Steps
 
-1. **Fork this repository** on GitHub. If teammates will push to the same branch, add them as collaborators on your fork (*Settings → Collaborators*).
+1. **Fork this repository** on GitHub.
 
 2. **Clone your fork and create a branch:**
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/ac215-projects.git
-   cd ac215-projects
+   git clone https://github.com/YOUR-USERNAME/AC215-Projects.git
+   cd AC215-Projects
    git checkout -b add-my-project
    ```
 
-3. **Copy the template** into the folder for your term, for example `projects/ac215-fall-2026/`. AC215 and CSCI E-115 students use the same folder. Name your folder after your project, using lowercase letters, numbers and hyphens:
+3. **Copy the template** into the folder for your term, for example `projects/ac215-fall-2026/`. Name your folder after your project, using lowercase letters, numbers and hyphens:
 
    ```bash
    cp -r _template projects/ac215-fall-2026/my-project
    ```
 
-   If your term has no folder yet, ask the teaching staff.
-
 4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every `YOUR-...` placeholder.
 
-5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own. The [example page](https://harvard-iacs.github.io/ac215-projects/example/) shows a finished page.
+5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 
@@ -51,7 +49,7 @@ To change your page after it is published, see [One team, one pull request](#one
 
 ## One team, one pull request
 
-- One teammate forks the repository and opens the pull request. Teammates who also edit the page are added as collaborators on that fork (step 1) and push to the same branch.
+- One teammate forks the repository and opens the pull request.
 - To change your page while the pull request is open, push more commits to the same branch. The pull request and its check update by themselves. Do not open a second pull request: the check fails on a newer pull request that changes the same project folder as an open one.
 - A pull request may change only files in one project folder. To report a problem anywhere else on the site, open an issue.
 - To change your page after it is published, first update your fork: on your fork's GitHub page, select *Sync fork*. Then start a new branch from `main` and open a new pull request:

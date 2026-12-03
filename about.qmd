@@ -18,4 +18,4 @@ This site starts with the Fall 2026 projects. Project write-ups from 2021 to 202
 
 ## Contact
 
-For questions about this site, open an issue in the [GitHub repository](https://github.com/Harvard-IACS/ac215-projects/issues) or write to the teaching staff.
+For questions about this site, open an issue in the [GitHub repository](https://github.com/Harvard-IACS/AC215-Projects/issues) or write to the teaching staff.
