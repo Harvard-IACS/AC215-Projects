@@ -23,9 +23,6 @@ other-links:
   - text: Demo video
     icon: play-btn
     href: https://example.com/docket/demo-video
-  - text: Slides
-    icon: easel
-    href: https://example.com/docket/slides
 ---
 
 ::: {.callout-note}

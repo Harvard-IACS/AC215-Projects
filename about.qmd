@@ -10,7 +10,7 @@ Each team writes one page about its project and submits it as a pull request to 
 
 ## Credit
 
-The students on each team are the authors of their page. Each page lists the team, with links to GitHub and LinkedIn profiles where students provide them, and links to the project's code, demo video and slides.
+The students on each team are the authors of their page. Each page lists the team, with links to GitHub and LinkedIn profiles where students provide them, and links to the project's code and demo video.
 
 ## Earlier projects
 

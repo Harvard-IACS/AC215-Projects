@@ -94,7 +94,8 @@ def check_project(folder):
                          "use a plain ```python block", number)
 
     images = [str(meta["image"])] if meta.get("image") else []
-    images += MARKDOWN_IMAGE.findall(text) + HTML_IMAGE.findall(text)
+    visible = re.sub(r"<!--.*?-->", "", text, flags=re.S)  # comments are not on the page
+    images += MARKDOWN_IMAGE.findall(visible) + HTML_IMAGE.findall(visible)
     for ref in images:
         if not re.match(r"[a-z]+://", ref) and not exists_exact(folder / ref):
             report(page, f"image '{ref}' is not in the project folder (file names are case-sensitive)")

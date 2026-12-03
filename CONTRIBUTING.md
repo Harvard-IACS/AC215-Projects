@@ -4,7 +4,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 - A GitHub account. One teammate opens the pull request.
 - A cover image: 1200 × 675 pixels, PNG or JPG, under 1 MB.
-- Public links to your GitHub repository, demo video and slides.
+- Public links to your GitHub repository and demo video.
 - Optional: [Quarto](https://quarto.org/docs/get-started/), to preview the page on your computer.
 
 ## Steps
@@ -27,7 +27,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every `YOUR-...` placeholder.
 
-5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` and `architecture.png` with your own. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
+5. **Write the page.** Keep the section headings and replace the text under them. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` with your own. A diagram is optional; the template shows how to add one. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 
@@ -39,7 +39,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
    git push -u origin add-my-project
    ```
 
-   On GitHub, open the pull request and tick every item in its checklist.
+   On GitHub, go to <https://github.com/Harvard-IACS/AC215-Projects> and open the pull request. Put an `x` in every box of its checklist, so that `[ ]` becomes `[x]`.
 
 8. **Wait for the check.** The *Check pull request* workflow checks your folder and builds the whole site. If it fails, select *Details*, read the error, fix it and push again. The pull request updates by itself.
 
@@ -79,7 +79,7 @@ Put the links to your project's GitHub repository and to your video in `other-li
 | `categories` | yes | 3 to 5 tags. Reuse tags that other projects already use. |
 | `image` | yes | The file name of your cover image, for example `cover.png`. |
 | `image-alt` | yes | One sentence that describes the cover image for people who cannot see it. |
-| `other-links` | yes | Links to your GitHub repository and your video (both required), and to your slides. Change only the `href` lines, and delete *Slides* if you have none. |
+| `other-links` | yes | Links to your GitHub repository and your video. Both are required. Change only the `href` lines. |
 | `date` | no | Leave it out. Your page shows your term's showcase date. |
 
 ## Rules

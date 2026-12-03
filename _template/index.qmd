@@ -21,8 +21,7 @@ categories: [LLM, RAG, Kubernetes]
 image: cover.png
 image-alt: "YOUR-ALT-TEXT: one sentence that describes the cover image."
 # Links for the "Project links" box. Keep text and icon, replace each href.
-# The GitHub repository and video links are required; delete Slides if you have none.
-# Every link must open without signing in.
+# Both links are required, and both must open without signing in.
 other-links:
   - text: Code on GitHub
     icon: github
@@ -30,9 +29,6 @@ other-links:
   - text: Demo video
     icon: play-btn
     href: https://www.youtube.com/watch?v=YOUR-VIDEO-ID
-  - text: Slides
-    icon: easel
-    href: https://docs.google.com/presentation/d/YOUR-SLIDES-ID
 # date: 2026-12-14   # optional; without it the page shows your term's showcase date
 ---
 
@@ -57,9 +53,13 @@ The models you trained, fine-tuned or called, and why you chose them. Include wh
 
 ## System architecture
 
-![One sentence that says what the diagram shows.](architecture.png){fig-alt="YOUR-ALT-TEXT: describe the diagram for people who cannot see it."}
-
 Describe each component: data pipeline, training, model serving, frontend, and how you deploy and update them (containers, Kubernetes, CI/CD).
+
+<!--
+Optional: a diagram. Put the image (under 1 MB) in this folder and add a line like this,
+outside this comment:
+![One sentence that says what the diagram shows.](diagram.png){fig-alt="The diagram, described for people who cannot see it."}
+-->
 
 ## Results
 

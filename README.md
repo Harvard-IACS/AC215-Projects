@@ -38,7 +38,7 @@ projects/
       index.qmd              the write-up (front matter + text)
       cover.png              card and header image, plus other images used by the page
 example/                     fictional example of a finished page, linked from How to submit
-_template/                   what students copy: index.qmd, cover.png, architecture.png
+_template/                   what students copy: index.qmd, cover.png
 CONTRIBUTING.md              student instructions
 .github/
   pull_request_template.md   checklist on every pull request
