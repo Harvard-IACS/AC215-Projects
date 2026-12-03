@@ -18,7 +18,7 @@ author:
 # LLM, RAG, Fine-tuning, Computer vision, Audio, Time series, Forecasting, Kubernetes, Serverless
 categories: [LLM, RAG, Kubernetes]
 # Cover image in this folder: 1200 x 675 pixels, PNG or JPG, under 1 MB.
-image: cover.png
+image: cover.jpg
 image-alt: "Hello World: Hello World"
 # Links for the "Project links" box. Keep text and icon, replace each href.
 # The GitHub repository and video links are required; delete Slides if you have none.
@@ -54,7 +54,7 @@ The models you trained, fine-tuned or called, and why you chose them. Include wh
 
 ## System architecture
 
-![One sentence that says what the diagram shows.](architecture.png){fig-alt="HW-alttext: describe the diagram for people who cannot see it."}
+<!-- ![One sentence that says what the diagram shows.](architecture.png){fig-alt="HW-alttext: describe the diagram for people who cannot see it."} -->
 
 Describe each component: data pipeline, training, model serving, frontend, and how you deploy and update them (containers, Kubernetes, CI/CD).
 
