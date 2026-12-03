@@ -6,8 +6,8 @@ project:
 website:
   title: "AC215 Student Projects"
   description: "Production ML and LLM systems built by students in AC215 and CSCI E-115 at Harvard."
-  site-url: https://harvard-iacs.github.io/ac215-projects/
-  repo-url: https://github.com/Harvard-IACS/ac215-projects
+  site-url: https://harvard-iacs.github.io/AC215-Projects/
+  repo-url: https://github.com/Harvard-IACS/AC215-Projects
   open-graph: true
   navbar:
     left:
@@ -42,7 +42,7 @@ website:
         href: submit.qmd
     right:
       - icon: github
-        href: https://github.com/Harvard-IACS/ac215-projects
+        href: https://github.com/Harvard-IACS/AC215-Projects
         aria-label: Source on GitHub
   page-footer:
     left: "AC215 and CSCI E-115 · Harvard University"
