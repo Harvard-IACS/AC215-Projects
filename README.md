@@ -38,7 +38,7 @@ projects/
       index.qmd              the write-up (front matter + text)
       cover.png              card and header image, plus other images used by the page
 example/                     fictional example of a finished page, linked from How to submit
-_template/                   what students copy: index.qmd, cover.png
+_template/                   what students copy: index.qmd, cover.jpg
 CONTRIBUTING.md              student instructions
 .github/
   pull_request_template.md   checklist on every pull request
@@ -61,8 +61,9 @@ Two repository settings are worth knowing:
 - To require the check before merging: *Settings → Rules → Rulesets → New branch
   ruleset*, target the default branch, turn on *Require a pull request before merging*
   and *Require status checks to pass*, and add the check named `check`.
-- GitHub does not run workflows on a first-time contributor's pull request until a
-  maintainer selects *Approve and run workflows* on it. The setting is under
+- Student pull requests run the check by themselves. Only pull requests from brand-new
+  GitHub accounts wait until a maintainer selects *Approve and run workflows*. The setting
+  ("Require approval for first-time contributors who are new to GitHub") is under
   *Settings → Actions → General → Approval for running fork pull request workflows from contributors*.
 
 ## Review a submission

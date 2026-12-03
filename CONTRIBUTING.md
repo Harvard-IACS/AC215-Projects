@@ -3,7 +3,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 ## What you need
 
 - A GitHub account. One teammate opens the pull request.
-- A cover image: 1200 × 675 pixels, PNG or JPG, under 1 MB.
+- A cover image: a JPG, 1200 × 675 pixels, under 1 MB.
 - Public links to your GitHub repository and demo video.
 - Optional: [Quarto](https://quarto.org/docs/get-started/), to preview the page on your computer.
 
@@ -27,7 +27,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 4. **Fill in the front matter**, the block between the `---` lines at the top of `index.qmd`. The table below explains each field. Replace every placeholder: the sample title and names, and every word that starts with `YOUR-`. 
 
-5. **Write the page.** Replace the text under each heading. The headings are a suggested outline: rename, add or remove sections as you need. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.png` with your own. A diagram is optional; the template shows how to add one. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
+5. **Write the page.** Replace the text under each heading. The headings are a suggested outline: rename, add or remove sections as you need. Write 600–800 words that cover the problem, your solution, the technical approach and the impact, with diagrams or screenshots where they help. Put your images in your project folder, and replace the template's `cover.jpg` with your own, keeping the name. A diagram is optional; the template shows how to add one. The [example page](https://harvard-iacs.github.io/AC215-Projects/example/) shows a finished page.
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 
@@ -77,7 +77,7 @@ Put the links to your project's GitHub repository and to your video in `other-li
 | `description` | yes | Two or three sentences for the project card. |
 | `author` | yes | One entry per teammate, with `name`. Optional: `github` (your username) and `linkedin` (the part of your profile address after `linkedin.com/in/`). |
 | `categories` | yes | 3 to 5 tags. Reuse tags that other projects already use. |
-| `image` | yes | The file name of your cover image, for example `cover.png`. |
+| `image` | yes | Leave it as `cover.jpg`, the name of your cover image. |
 | `image-alt` | yes | One sentence that describes the cover image for people who cannot see it. |
 | `other-links` | yes | Links to your GitHub repository and your video. Both are required. Change only the `href` lines. |
 | `date` | no | Leave it out. Your page shows your term's showcase date. |
