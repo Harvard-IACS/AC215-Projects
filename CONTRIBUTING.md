@@ -9,7 +9,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 ## Steps
 
-1. **Fork this repository** on GitHub.
+1. **Fork the course repository,** [Harvard-IACS/AC215-Projects](https://github.com/Harvard-IACS/AC215-Projects/fork), on GitHub.
 
 2. **Clone your fork and create a branch:**
 
@@ -31,7 +31,7 @@ Each team publishes one page about its final project on this site: a 600–800 w
 
 6. **Preview the page (optional).** Run `quarto preview` in the repository folder. The site opens in your browser and reloads when you save a file.
 
-7. **Commit, push and open a pull request** against `main` of the course repository:
+7. **Commit, push and open a pull request:**
 
    ```bash
    git add projects/ac215-fall-2026/my-project
@@ -39,11 +39,11 @@ Each team publishes one page about its final project on this site: a 600–800 w
    git push -u origin add-my-project
    ```
 
-   On GitHub, open the pull request. Put an `x` in every box of its checklist, so that `[ ]` becomes `[x]`.
+   On GitHub, open a pull request from your fork into the `main` branch of Harvard-IACS/AC215-Projects. Put an `x` in every box of its checklist, so that `[ ]` becomes `[x]`.
 
-8. **Wait for the check.** The *Check pull request* workflow checks your folder and builds the whole site. If it fails, select *Details*, read the error, fix it and push again. The pull request updates by itself.
+8. **Wait for the automatic check.** The *Check pull request* workflow checks your folder and builds the whole site. If it fails, select *Details*, read the error, fix it and push again. The pull request updates by itself.
 
-9. **Answer the review.** The teaching staff may ask for changes in the pull request. After they merge it, your page is live within a few minutes.
+9. **Respond to staff feedback.** A passing check does not publish your page. The teaching staff review the pull request and may ask for changes. Your page goes live a few minutes after they merge it.
 
 To change your page after it is published, see [One team, one pull request](#one-team-one-pull-request).
 
