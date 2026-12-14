@@ -1,0 +1,58 @@
+---
+title: "Stepwise"
+subtitle: "Mastering the art of IELTS essay writing with Stepwise – an AI-powered expert tutor"
+description: "Stepwise helps IELTS candidates practise Writing Task 2 for free. A fine-tuned ModernBERT model scores each essay on the four official criteria, and Gemini explains the scores with feedback that our code checks against the essay and the official band descriptors. It also writes model essays at the user's target band, built on their own position and ideas."
+author:
+  - name: Bei Li
+  - name: Xiahui Huang
+  - name: Dimitris Pipinis
+  - name: Ernest Ferdian
+categories: [LLM, Fine-tuning, Kubernetes]
+image: cover.jpg
+image-alt: "Stepwise cover: the title 'Stepwise: AI for Better IELTS Writing', the tagline 'Official Standards, Personalized Feedback, Targeted Essays', the team's names, and a four-step bar reading Your draft, Feedback, Your goals and Model essay."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/dwcqwcqw/AC215_Stepwise/tree/main
+  - text: Demo video
+    icon: play-btn
+    href: https://drive.google.com/file/d/1nqWi-j8UW9s6rcAP23fbXZH6iqXoEbvG/view?usp=sharing
+---
+
+## Problem
+
+For millions of people every year, the IELTS exam is another hurdle on the way to their educational or professional goals. University places in the US and UK, visas in the UK and Canada, medical registration in the UK and Australia: all can depend on an IELTS score.
+
+Preparing for the essay can be costly if it involves hiring expert human tutors. Relying on general-purpose LLMs has its own limitations: feedback can change with the prompt, and praise may overstate the writer's ability.
+
+## Solution
+
+We built Stepwise to bridge this gap and give users a reliable tutor, grounded in official IELTS guidance, at their fingertips. While there are other related tools beyond general-purpose LLMs, we believe that Stepwise compares favourably in several dimensions. Our tool not only lets the user request model essays targeting a particular band but also incorporates the user's ideas about what the essay should argue into the model essay it produces. This offers a much more tailored output than what we could verify from similar tools. Moreover, scores are produced by a dedicated model trained only to score IELTS essays, with fixed weights, rather than by a chatbot, so an essay receives the same scores when resubmitted. As the comparison table below shows, most alternative tools do not guarantee this.
+
+![](comparison.png){fig-alt="Table comparing Stepwise with a general chatbot, IELTS.international, UpScore.ai, BandCheck, Writing9 and Engnovate on three features: the same essay gets the same scores; a model essay at the learner's target band; and a model essay built on the learner's own position and ideas. Stepwise has a tick on all three. BandCheck has a tick on consistent scores only, and the other tools are marked partly, no, or not stated publicly."}
+
+## Data
+
+We trained the scorer on 4,096 Task 2 essays from a public Writing9 dataset, using the site's four criterion scores. These are third-party estimates, not examiner marks.
+
+## Approach
+
+The key technical challenge we faced was that no single model could both score accurately and give the user useful feedback on how to improve. A language model would likely excel at feedback but not produce scores that match reference scores in practice, a hypothesis that our tests with Gemini largely confirmed. At the same time, a model tailored to match reference scores closely would not, in general, be able to provide valuable and detailed feedback.
+
+Two related challenges were also important. First, how to ensure that the LLM-generated feedback is honest and grounded in official IELTS guidelines. Second, how to make sure that the model essay the LLM generates really reflects the band the user selected as their target.
+
+To resolve the main challenge, we fine-tuned a ModernBERT encoder model, updating all its weights, on these essays. We then pass each scored essay to Gemini, which drafts feedback drawing on the official IELTS guidelines on what an essay must satisfy to receive a specific score. We also developed a set of checks to ensure that the feedback is grounded in the user's essay and the official guidelines rather than in LLM hallucinations. The figure below shows how tasks are split between the scoring model and the LLM in our app, and how the two alternatives (our fine-tuned model and Gemini given the official rubric) performed in scoring accuracy.
+
+![](how-it-works.png){fig-alt="Flow diagram in five steps: the user's essay goes to a trained ModernBERT scorer that gives four criterion scores; Gemini writes feedback citing the official band descriptors; code checks reject invented quotes or wrong citations; the user sees four scores and checked feedback. Below, a bar chart shows average scoring error on 70 held-out essays: 1.08 bands for the Stepwise scorer and 1.40 for Gemini with the official rubric."}
+
+To ensure that the Gemini-generated feedback is grounded in official IELTS guidelines and uses accurate quotes, we added several checks in our code. The figure below shows these checks in more detail.
+
+![](feedback-checks.png){fig-alt="Diagram: Gemini drafts feedback from the numbered essay, the four fixed scores and the official band descriptors. Four checks in code follow: real quotes, right citations, full coverage of all 20 subcriteria, and real revisions. If all pass, the feedback is shown to the user. If any fail, Gemini gets one retry with a fixed instruction, and if it fails again nothing is shown and the user can retry."}
+
+Finally, our approach aims to make sure that the model essay generated by Gemini actually suits the band the user aims for. For example, if the user requests a model essay in the highest band range, 7.5 or above, we want the generated essay to be likely to score that high. After Gemini writes the essay, our trained scorer scores it without ever seeing the target band. If the scores are close enough to the requested band, the app returns the model essay to the user. If not, Gemini redrafts the essay and our trained scorer checks it again. After two failed attempts, the user is prompted to retry. The figure below shows this workflow.
+
+![](model-essay.png){fig-alt="Flow diagram: the user chooses the question, a band range (5.5–6.5, 6.5–7.5 or 7.5+), their position and their ideas. Gemini writes the essay, code checks its length and that the position sentence appears word for word, and the trained scorer rescores it without seeing the target. If the score is in range, the essay is shown with checked feedback. If not, Gemini revises once. A second miss shows an error and the user can retry."}
+
+## Impact
+
+We have made Stepwise publicly available at <https://stepwise-one.vercel.app/> at no cost. It runs on Google Kubernetes Engine, and GitHub Actions tests every change and deploys updates merged to main. It gives anyone preparing for IELTS, whether for study, a visa or professional registration, consistent scores, feedback grounded in official guidance and model essays built on their own ideas. We hope it will make structured essay practice accessible to more people.
