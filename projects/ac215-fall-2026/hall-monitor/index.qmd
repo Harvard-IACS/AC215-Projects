@@ -30,9 +30,6 @@ other-links:
   - text: Demo video
     icon: play-btn
     href: https://hallmonitor.live/demo-video/
-  - text: Live website
-    icon: globe
-    href: https://hallmonitor.live/login#key=ac215_hall_monitor
 # date: 2026-12-14   # optional; without it the page shows your term's showcase date
 ---
 
