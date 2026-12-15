@@ -4,12 +4,16 @@ subtitle: "Helping suppliers spot trade disruptions before promising a delivery 
 description: "A tanker fire makes the news. Will your next shipment arrive on time? Trade Risk connects reports and official trade measures to the goods you buy and the routes they travel."
 author:
   - name: "Iris Qiao"
+    github: cqiao4
   - name: "Cindy Ren"
+    github: cindyrenxy
   - name: "Haolin Wan"
+    github: whl0809
   - name: "Yizhe Dai"
-categories: [Data engineering, LLM, Fine-tuning, Event clustering, Kubernetes]
+    github: ChrisyzD
+categories: [LLM, Fine-tuning, Kubernetes]
 image: cover.jpg
-image-alt: "A supplier takes a phone call beside a laptop and a model cargo ship as a customer asks, ‘Can you still deliver by Friday?’"
+image-alt: "Trade Risk. AI-powered intelligence for navigating global trade risks. Discover. Verify. Decide. A cargo ship follows a blue route past an orange risk marker on a globe."
 other-links:
   - text: Code on GitHub
     icon: github
@@ -18,6 +22,24 @@ other-links:
     icon: play-btn
     href: https://youtu.be/RJw6WYluOSI
 lightbox: true
+include-in-header:
+  - text: |
+      <style>
+      /* Make the course template's GitHub link clickable across the author's name. */
+      #title-block-header .project-team li {
+        position: relative;
+        width: fit-content;
+      }
+      #title-block-header .project-team .project-author-link:only-child::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      #title-block-header .project-team li:is(:hover, :focus-within) {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+      </style>
 ---
 
 ## A simple question from a repair shop
