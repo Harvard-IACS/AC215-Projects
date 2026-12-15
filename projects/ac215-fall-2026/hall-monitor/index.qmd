@@ -1,0 +1,104 @@
+---
+# Copy this folder to projects/<course-term>/<your-project>/ and fill in every field.
+# The check on your pull request fails while any YOUR-... placeholder is left.
+title: "Hall Monitor"
+subtitle: "Making City Hall Meetings Searchable"
+# Two or three sentences. This text appears on your project card.
+description: "One Cambridge City Council meeting ran eight hours long. These are dense meetings where not much happens, until it does. This site downloads city council meetings, analyzes them, creates story leads for journalists, and shows a vocal intensity graph of each meeting to help people find the moments that might be most interesting."
+# One entry per teammate. github and linkedin are optional; delete a line you do not want.
+#   github: your GitHub username
+#   linkedin: the part of your profile address after linkedin.com/in/
+author:
+  - name: Nihar Lohan
+    github: niharl
+    linkedin: niharlohan
+  - name: Tejas Patnaik
+  - name: Jeremy S. Rue
+  - name: Angela Yang
+# 3 to 5 tags. Reuse tags that other projects use, for example:
+# LLM, RAG, Fine-tuning, Computer vision, Audio, Time series, Forecasting, Kubernetes, Serverless
+categories: [LLM, RAG, Kubernetes, Fine-tuning]
+# Cover image in this folder: replace cover.jpg with yours (1200 x 675 pixels, under 1 MB).
+image: cover.jpg
+image-alt: "The project's title, Hall Monitor, and its tagline, An eye and ear on city hall, beside an illustration of Cambridge City Hall's clock tower at night."
+# Links for the "Project links" box. Keep text and icon, replace each href.
+# Both links are required, and both must open without signing in.
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/patnaikt4/AC215_BRIEliant-GOAT-Cheese
+  - text: Demo video
+    icon: play-btn
+    href: https://hallmonitor.live/demo-video/
+  - text: Live website
+    icon: globe
+    href: https://hallmonitor.live/login#key=ac215_hall_monitor
+# date: 2026-12-14   # optional; without it the page shows your term's showcase date
+---
+
+## The problem
+
+Cambridge City Council meetings can run all day. Literally. One recent meeting ran eight hours long. Add in the committees, the Board of Zoning Appeal, and the Planning Board, and the city produces more public video each week than any human could possibly watch. But that's where important decisions get made about rents, bike lanes and what gets built around the city. It is all public. Yet most of it goes unreported because local newsrooms have shrunk to a few reporters.
+
+We built Hall Monitor to do the watching. It is not a replacement for a reporter. It is a tip sheet with receipts: it points to the moments worth a look, and every claim links to the video so a reporter, or a regular citizen, can check it.
+
+## What Hall Monitor does
+
+- **Ask.** Type a question such as *"Which variances did the Board of Zoning Appeal approve?"* The answer comes with numbered citations, and each **Play** button opens the city's video at that second.
+- **Story leads.** For each meeting, the agenda items our model thinks deserve a reporter's time, each with a one-line reason.
+- **Heated moments.** The stretches where voices rise, found by a speech-emotion model, with a quote and a play link.
+
+![Hall Monitor's front page showing the main question prompt.](what-happened-at-city-hall.png){fig-alt="Hall Monitor's front page, with a prompt box where users type a question about any public meeting."}
+
+The live app covers 26 Cambridge meetings from October 2025 to December 2026, and adds new ones every week.
+
+## How it works
+
+<!--
+![A page showing all Cambridge City Council meetings in the database.](all-meetings.png){fig-alt="An index listing cards for all of the city council meetings"}
+-->
+
+**From video to searchable text.** The City of Cambridge's meetings are spread across three different vendors' sites, and our scraper handles all three. For City Council meetings it skips the hours of public comment and remembers the offset, so play links still land on the right second. Whisper, an open speech-recognition model, turns the audio into timestamped text, which we cut into one-minute chunks.
+
+![The response page when a user asks about affordable housing.](response.png){fig-alt="The answer to a question about affordable housing: a bulleted summary with numbered citations, beside a list of the meetings it draws on."}
+
+**Answers with sources.** Each chunk is stored with a numeric fingerprint of its meaning. A question finds the closest chunks, and Gemini answers *only* from those, citing each one. If the chunks don't contain the answer, it says so.
+
+**Story leads.** No dataset records which council items became news, so we made labels with a teacher and a student. Code first counts hard facts about each agenda item, such as money, "no" votes and the number of speakers. Gemini, the teacher, adjusts that score by at most four points and explains why. We labeled 1,247 meetings from six cities in the public [MeetingBank dataset](https://meetingbank.github.io/) this way, then fine-tuned Google's small open model Gemma to imitate the teacher, so scoring runs cheaply on our own servers.
+
+![Source cards cite specific times in a meeting, each with a Play button.](cards.png){fig-alt="Four source cards from an Ordinance Committee meeting, each with a transcript excerpt, a time range and a Play button."}
+
+**Heated moments.** We use a speech-emotion model to find the stretches of a meeting that sound more heated than the rest. Each meeting is cut into overlapping 6-second windows, and the model scores each one. The heat score is `arousal × (1 − valence)`, so a window scores high only when the voice is both energetic and negative.
+
+![Each meeting has its own page showing vocal intensity, story leads, and a transcript.](meeting-page.png){fig-alt="A screenshot of a webpage showing one of the meetings, along with a chart showing the vocal intensity for the meeting."}
+
+**Built to run itself.** Every Monday, Google Cloud runs the pipeline end to end. A new story-leads model goes live only if it beats the current one on the same test meetings, and every code change is tested and deployed automatically. When we added copies of the API on Kubernetes, they were serving traffic within 18 seconds.
+
+![Hall Monitor on Google Cloud: the weekly pipeline that processes each meeting, and the web app that serves the results.](pipeline.png){fig-alt="Architecture diagram. Every Monday at 06:00, Cloud Scheduler starts a Cloud Workflows run of the pipeline: scraper, audio-extractor and thumbnailer, then three branches side by side. In the first, the transcriber and agenda-splitter feed the indexer and the lead-finder, which calls the story-leads service running fine-tuned Gemma. The second is the diarizer on a Spot GPU, and the third is the voice-scorer with its speech-emotion model. Every stage reads from and writes to a Cloud Storage bucket, and a sync step after each branch loads the results into Cloud SQL (Postgres with pgvector). Below, a browser reaches hallmonitor.live through an HTTPS load balancer to Kubernetes (GKE Autopilot, deployed by GitHub Actions), where the React web app behind nginx calls the FastAPI api, which reads from Cloud SQL."}
+
+## Results
+
+We tested each approach on 58 held-out meetings with six or more agenda items, measuring how many of the teacher's top picks it also chose.
+
+| Approach | Same top picks as teacher | Ranking agreement |
+| :---- | :---- | :---- |
+| Random | 38% | — |
+| Counting facts, no AI | 68% | 0.56 |
+| Gemma 4B, not fine-tuned | 62% | 0.39 |
+| **Gemma 1B, fine-tuned (live)** | **78%** | **0.82** |
+| Gemma 4B, fine-tuned | 82% | 0.89 |
+
+## What we learned
+
+- **Fine-tuning beat size.** The untuned 4B model did worse than simply counting facts. A tuned model a quarter its size beat both.
+- **The best model isn't always the one you ship.** The tuned 4B scored highest, but without regular GPU quota it couldn't start in time on Cloud Run, so we deploy the 1B.
+- **Keep one source of truth.** Every stage saves its output to one storage bucket, and the database rebuilds from it in seconds, so we could rerun any stage without fear.
+- **Sources earn trust.** An answer a reporter can verify in one click is worth more than a fluent one.
+
+## The impact
+
+On a Monday morning, a reporter opens Hall Monitor instead of an eight-hour video. They see that the Planning Board heard a proposal for affordable housing on Rindge Avenue, click Play, and watch the part that matters. The same pipeline can cover another city by adding its video sources.
+
+## Acknowledgments
+
+Thanks to Rashmi Banthia for mentoring us through the project, and to Pavlos Protopapas and the AC215 teaching staff for their guidance all semester.
