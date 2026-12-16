@@ -6,7 +6,7 @@ author:
   - name: "Akshaya Jayakanth"
     github: akshayajay
     linkedin: akshayajayakanth
-  - name: "John Siano"
+  - name: "John Chen"
     github: jsi6538
   - name: "Ming Lin"
     github: Charlottttttte
