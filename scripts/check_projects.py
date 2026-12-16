@@ -4,7 +4,8 @@ The "Check pull request" workflow runs this script on each pull request. It chec
 each project is in projects/<course-term>/<project>/index.qmd, that the required front
 matter fields are filled in (the code and video links themselves are reviewed by staff, not
 checked here), that no template placeholder is left, and that every image
-exists (with the exact upper/lower case) and is under 1 MB.
+exists (with the exact upper/lower case) and is under 1 MB. It also checks that every page in
+the home page's "featured" listing exists.
 
 Usage (needs PyYAML):  python3 scripts/check_projects.py
 Exit status 1 and one line per problem if anything fails.
@@ -107,6 +108,25 @@ def check_project(folder):
             report(image, "this is still the template's placeholder image; replace it with your own")
 
 
+def check_featured():
+    """Each path in the home page's 'featured' listing must be an existing page, so renaming or
+    removing a featured project's folder fails here, on its pull request. Returns the count."""
+    home = ROOT / "index.qmd"
+    text = home.read_text(encoding="utf-8")
+    match = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*\n", text, re.S)
+    listings = (yaml.safe_load(match.group(1)) or {}).get("listing") if match else None
+    paths = []
+    for listing in listings if isinstance(listings, list) else [listings]:
+        if isinstance(listing, dict) and listing.get("id") == "featured":
+            contents = listing.get("contents") or []
+            paths += [contents] if isinstance(contents, str) else contents
+    for path in paths:
+        if not exists_exact(ROOT / path):
+            line = next((n for n, text_line in enumerate(text.splitlines(), 1) if path in text_line), None)
+            report(home, f"featured page '{path}' does not exist; update the featured list", line)
+    return len(paths)
+
+
 def main():
     terms = sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir())
     count = 0
@@ -120,12 +140,14 @@ def main():
         for folder in sorted(p for p in term.iterdir() if p.is_dir()):
             check_project(folder)
             count += 1
+    featured = check_featured()
     if problems:
         print(f"\n{len(problems)} problem(s) found:")
         for line in problems:
             print("  " + line)
         sys.exit(1)
-    print(f"Checked {count} projects in {len(terms)} term folders: no problems found.")
+    print(f"Checked {count} projects in {len(terms)} term folders and {featured} featured pages: "
+          "no problems found.")
 
 
 if __name__ == "__main__":

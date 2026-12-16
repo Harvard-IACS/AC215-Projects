@@ -76,6 +76,13 @@ $headings-font-weight: 700;
   color: #6e7781;
 }
 
+// Home page: a tag clicked on a card filters every listing on the page, Featured projects
+// included. Hide that section while the filter leaves none of its projects, instead of
+// showing the "no matches" message under its heading.
+section:has(> #listing-featured):not(:has(.quarto-grid-item)) {
+  display: none;
+}
+
 // Tags: rounded, normal case, on cards and in the project page header.
 .quarto-grid-item .listing-categories .listing-category,
 #title-block-header .quarto-categories .quarto-category {

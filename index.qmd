@@ -4,9 +4,22 @@ subtitle: "Production ML and LLM systems that students designed, built and deplo
 title-block-banner: true
 page-layout: full
 toc: false
-# Each new term, change the three lines marked "latest" (fall-2026 -> fall-2027).
+# Each new term, change the three lines marked "latest" (fall-2026 -> fall-2027) and replace the
+# featured projects with that term's picks. scripts/check_projects.py fails if a featured page is missing.
 latest-term: "Fall 2026"                                     # latest
 listing:
+  - id: featured
+    contents:   # staff picks, shown in this order
+      - projects/ac215-fall-2026/undersigned/index.qmd
+      - projects/ac215-fall-2026/honest-alpha/index.qmd
+      - projects/ac215-fall-2026/aesop/index.qmd
+      - projects/ac215-fall-2026/reminisce/index.qmd
+      - projects/ac215-fall-2026/careonex/index.qmd
+      - projects/ac215-fall-2026/telepath/index.qmd
+    type: grid
+    grid-columns: 3
+    sort: false   # keep the order above
+    fields: [image, title, author, description]
   - id: latest-term
     contents: "projects/*-fall-2026/*/index.qmd"             # latest
     type: grid
@@ -23,6 +36,11 @@ listing:
     sort: "date desc"
     fields: [title, description]
 ---
+
+## Featured projects
+
+::: {#featured}
+:::
 
 ## Latest term: {{< meta latest-term >}}
 
