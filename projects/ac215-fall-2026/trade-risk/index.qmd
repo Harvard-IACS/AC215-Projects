@@ -1,0 +1,99 @@
+---
+title: "Trade Risk"
+subtitle: "Helping suppliers spot trade disruptions before promising a delivery date"
+description: "A tanker fire makes the news. Will your next shipment arrive on time? Trade Risk connects reports and official trade measures to the goods you buy and the routes they travel."
+author:
+  - name: "Iris Qiao"
+    github: cqiao4
+  - name: "Cindy Ren"
+    github: cindyrenxy
+  - name: "Haolin Wan"
+    github: whl0809
+  - name: "Yizhe Dai"
+    github: ChrisyzD
+categories: [LLM, Fine-tuning, Kubernetes]
+image: cover.jpg
+image-alt: "Trade Risk. AI-powered intelligence for navigating global trade risks. Discover. Verify. Decide. A cargo ship follows a blue route past an orange risk marker on a globe."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/ChrisyzD/AC215_Trade_Risk
+  - text: Demo video
+    icon: play-btn
+    href: https://youtu.be/c1DiI65x6C8
+lightbox: true
+include-in-header:
+  - text: |
+      <style>
+      /* Make the course template's GitHub link clickable across the author's name. */
+      #title-block-header .project-team li {
+        position: relative;
+        width: fit-content;
+      }
+      #title-block-header .project-team .project-author-link:only-child::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      #title-block-header .project-team li:is(:hover, :focus-within) {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+      </style>
+---
+
+## A simple question from a repair shop
+
+Suppose you’re a supplier of auto parts and motor oil to repair shops across the United States. On Monday morning, a mechanic calls to repeat last month’s order. “Same price as last time? And can you still deliver by Friday?”
+
+You’re about to say yes when you remember two stories you read over breakfast. One was about a tanker fire in the Strait of Hormuz, along the route your oil travels. The other mentioned a tariff on imported cars. You buy parts from Mexico and Canada. Does the tariff apply to those, too?
+
+We built **Trade Risk** to help small importers connect trade news and official policy documents to the orders on their desks.
+
+## Which headlines matter to your order?
+
+In a few sentences, tell Trade Risk what you buy, where it comes from and when you expect your next shipment. The app builds a profile you can review and uses it to map your likely shipping routes.
+
+![You can review your products, their origins and your next order date.](trade-profile.png){fig-alt="Trade Risk turns a supplier’s description into a profile listing auto parts from Mexico and Canada, motor oil from Saudi Arabia and the next shipment date."}
+
+A search for “motor oil” might miss the tanker story entirely. On the map, you can select a highlighted point along your route, like the Strait of Hormuz, to see what’s happening there and how it could affect your order.
+
+Who has time to read every article about the fire? In our demo, Trade Risk groups **176 reports** on a single event card with key facts, updates and suggestions for what to check next.
+
+Here, the card suggests checking who pays for a detour under your freight contract. You can open the original reports, too.
+
+![The map connects a shipping disruption to the goods you buy.](route-map.png){fig-alt="The supplier selects the Strait of Hormuz on a shipping route and sees a tanker fire report explaining possible delays and higher freight costs."}
+
+Now for the price. You’ve seen the tariff headline, but has the policy taken effect? Paste the article into **Check a report** to see whether an official U.S. measure supports the story. If there’s a match, open it in **US measures** to explore the [timeline](#policy-timeline), check its current status and read the original notices.
+
+![Check the rate, date and status against official records.](report-check.png){fig-alt="Check a report compares a claimed 25% duty, start date and status with the official U.S. record and marks where they agree."}
+
+The [2025 auto tariff proclamation](https://www.govinfo.gov/content/pkg/FR-2025-04-03/pdf/2025-05930.pdf#page=2) shows why this matters. The start date in the article applied to cars. Covered parts had a separate timetable.
+
+::: {#policy-timeline}
+![Track each official decision.](measures-timeline.png){fig-alt="The U.S. measures timeline shows a March decision, an April effective date and later amendments to the automobile tariff."}
+:::
+
+## How the news becomes your feed
+
+We collect article links from [GDELT’s Global Knowledge Graph (GKG)](https://gdeltproject.org/data.html), which tracks topics, places and organizations in news stories worldwide. How do we spot a story like the tanker fire without paying a large language model to read every article?
+
+We used **knowledge distillation** to train a small model, MiniLM, on article scores from [TypeSafe’s Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Jev makes quick, structured judgments, such as estimating how likely a story is to describe a trade disruption. MiniLM learned to make those judgments on its own.
+
+We tested MiniLM on a week of news it had never seen. With room to keep just **12% of the articles it screened**, MiniLM still caught **95% of the relevant stories**. This keeps costs down because Gemini only reads the shortlisted articles in depth to identify the events they describe.
+
+One reporter writes “a tanker fire.” Another writes “a blaze aboard an oil carrier.” The [BAAI General Embedding (BGE) encoder](https://huggingface.co/BAAI/bge-small-en-v1.5) helps us compare descriptions by meaning and group updates on one card. It runs on our server’s CPU, so we can group reports without paying per comparison.
+
+We link policy stories to searchable U.S. government records so you can follow a proposal through to a decision.
+
+When you open your feed, Trade Risk matches events to your products, trading partners and shipping routes. We fine-tuned Gemini to judge relevance and urgency. Those judgments determine which stories you see first, and each card explains why it matters to your business.
+
+On **Google Kubernetes Engine**, NGINX serves the React app and forwards requests for your feed to a separate FastAPI service. FastAPI reads from Cloud Storage and calls Gemini through Vertex AI. Meanwhile, Cloud Run and Compute Engine keep the news and official records up to date.
+
+![Trade Risk’s technical architecture separates background processing from the web app.](technical-architecture.webp){fig-alt="Cloud Run and Compute Engine process news and government records. The React app and FastAPI run on Google Kubernetes Engine and use Cloud Storage and Vertex AI to serve personalized results."}
+
+## A quote you can stand behind
+
+A proposed tariff may be worth watching. An official notice moving its start date to the week your shipment arrives is a reason to call your broker today. Trade Risk flags that change and gives you the notice to share.
+
+So, can you promise Friday? You send the tariff notice to your customs broker and ask which parts on your invoice it covers. You ask your freight forwarder if your shipment is taking a detour and how long it will take. With those answers, you can give the mechanic a price and a date she can plan around.
