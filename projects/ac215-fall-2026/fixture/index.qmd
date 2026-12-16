@@ -1,0 +1,107 @@
+---
+title: "Fixture"
+subtitle: "A scheduling assistant you can trust with your calendar"
+description: "Students who are recruiting lose hours to email back-and-forth just to agree on a meeting time. Fixture drafts the replies in Gmail and follows each thread to a meeting on the calendar, while plain code checks every date and time Gemini proposes. It never sends email and adds a meeting only after you approve it."
+author:
+  - name: Dylan Tellado
+    github: dylantellado
+  - name: Will Sherwood
+    github: willsherwood7
+categories: [LLM, Agent, Kubernetes, MLOps]
+image: cover.jpg
+image-alt: "The Fixture dashboard for a made-up student: a greeting, a Needs you list of two emails awaiting a reply, the start of the Scheduling threads list, and the week's upcoming events."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/dylantellado/fixture
+  - text: Demo video
+    icon: play-btn
+    href: https://github.com/dylantellado/fixture#readme
+---
+
+## The problem
+
+If you've recruited for a job or an internship, you know the thread. A recruiter offers three times
+and two clash with class. You propose others, they reply with new ones, an assistant joins, and the
+time moves again. Recruiting with several firms means a dozen such threads at once, and one slip, a
+double booking or a forgotten reply, costs more than the typing it saved.
+
+AI assistants can already write a polite reply. What they haven't earned is the trust to act for
+you. A language model that *usually* respects your calendar will, sooner or later, offer the hour of
+your midterm. For a scheduling assistant, "usually" isn't good enough.
+
+## What Fixture does
+
+Fixture handles the back-and-forth of scheduling emails, from the first reply to a meeting on your
+calendar. Sign in with Google and tell it, once, your hours and which events can never move. The
+dashboard greets you with two lists: **Needs you**, emails awaiting your reply, each with a reason
+and a button that drafts one; and **Scheduling threads**, where each conversation stands (waiting on
+you, waiting on them, stalled, or a time agreed). Upcoming events and Fixture's activity sit
+alongside.
+
+![The dashboard for a made-up student. Two emails need a reply (Fixture has already drafted one), a coffee chat with an agreed time is ready to approve, and the week's events are on the right.](blog_dashboard.png){fig-alt="Screenshot of the Fixture dashboard for a made-up student, Maya. A banner greets her and says 2 emails need attention, with an Ask Fixture button. The Needs you list shows two emails: an interview request with a Draft reply button, and an internship call whose reply is waiting in Gmail drafts. The Scheduling threads list shows each conversation's stage, one marked Time agreed and ready to approve. Upcoming events for the week are on the right."}
+
+With your permission, Fixture checks your inbox every three minutes and drafts a reply in Gmail for
+each new email that needs one. Once both sides agree on a time, you review the meeting and click
+"Add to my calendar". **Ask Fixture** opens a chat about your schedule.
+
+Two promises shape everything. **Fixture never sends email:** you press Send. **Fixture never breaks
+your rules:** your hours, buffers, notice, and the events that can never move.
+
+![Settings: hours for each weekday, buffer and notice, and three tiers for the events already on the calendar (here exams, interviews and lectures are Fixed). Delete my data is at the bottom.](blog_settings.png){fig-alt="Screenshot of the settings page: automatic Gmail drafts switched on; meeting hours for each weekday, Monday to Friday checked; a 15-minute buffer, 24 hours' notice, 14 days ahead and 30-minute meetings; event tiers with Fixed keywords exam, interview and lecture, Protected keywords lunch and office hours, and Flexible keywords club and gym; and a Delete my data button at the bottom."}
+
+## How it works: Gemini proposes, code checks
+
+Gemini, Google's AI language model, reads and writes. Ordinary code, which behaves the same way
+every time, checks its work.
+
+![What happens to a new email. The web app reads your inbox and calendar; the classifier labels the email; the drafter returns a checked reply (or the reason it couldn't), which goes to Gmail drafts; the tracker follows the thread. Nothing reaches your calendar until you approve it.](live_email_flow.png){fig-alt="Diagram. The Gmail inbox, Calendar free/busy and the user's rules feed the web app. The web app sends the email and thread to the classifier, which returns a label; sends the thread, busy times and rules to the drafter, which returns a checked draft or a reason, saved to Gmail drafts; and sends the same to the tracker, which returns the thread's stage and a checked event. A Calendar event is created only after the user approves it."}
+
+A *classifier* (a service that sorts emails into categories) has Gemini label each email, for
+example "proposed times" or "nothing to do". For a reply, the *drafter* computes your free slots in
+code; Gemini may only choose among them, and a checker compares every date and time in the text with
+them. On a mismatch, the drafter tries once more, then gives up rather than show an unchecked draft.
+Chat answers get the same treatment: one whose dates and times all match what Fixture looked up
+earns a ✓ Checked badge.
+
+![Ask Fixture, with the same made-up account. Every date and time in the answer was found in the calendar Fixture looked up, so it is marked ✓ Checked.](blog_chat.png){fig-alt="Screenshot of the Ask Fixture chat. The question 'When am I free for a 45-minute interview next Monday?' is answered with two free windows on Monday, December 21 and two suggested slots, followed by a green Checked badge and a link to show 2 sources."}
+
+Fixture is read-only by default; writing Gmail drafts and adding approved meetings are optional
+permissions. Before adding a meeting it checks your calendar again, invites no one, and never moves
+or deletes events. A test fails the build if any code calls Gmail's send function.
+
+## Running it for real
+
+Fixture runs on Google Cloud with Kubernetes, software that keeps its seven small services running
+and restarts any that fail. Those that call Gemini get their identity from the cloud, so there are
+no secret keys to leak.
+
+![Fixture's parts. Only the web app talks to your Google account; the services behind it call Gemini. The api and chromadb boxes serve an older search feature that the web app no longer uses.](solution_architecture.png){fig-alt="Diagram. A student's browser talks to the web app, which alone reads Gmail and Calendar, creates drafts and adds approved events. Behind it, the classifier, drafter, tracker and chat services call Gemini on Vertex AI, and a database stores logins, rules and activity. An api and chromadb, used only by an older demo search, sit beside the chat service."}
+
+Every change is tested automatically: style rules, unit tests covering at least 70% of the code, and
+tests of the whole running app. Merging to the main branch deploys the new version. A new classifier
+ships only if it passes every threshold on two fictional students held out from all tuning, such as
+catching at least 94% of emails that need a reply.
+
+## Impact and what we learned
+
+We tested on generated data, not real inboxes: twelve fictional students and about 950 emails with
+known labels. On the two held-out students, the classifier gets every label right and catches 49 of
+51 emails that need a reply. In 16 drafting scenarios, all 29 times Fixture offered or accepted
+passed an independent re-check, as did all six meetings the tracker proposed.
+
+The biggest lesson was where to put trust. A language model reads a messy thread and writes a
+friendly reply well, but it can't be trusted to calculate free time. So we kept its job narrow
+(read, label, choose among options we computed) and made every claim it produces checkable in code.
+When a check fails, Fixture does less, never something unchecked. Writing the rules down helped too:
+on held-out emails, a plain prompt flagged 8 as needing a reply when they didn't; ours flagged one.
+
+Fixture also never saves or logs your email text, and **Delete my data** erases everything it stored
+and revokes its access.
+
+## Try it
+
+Visit [34-107-217-80.sslip.io](https://34-107-217-80.sslip.io). **How it works** and **Privacy**
+need no sign-in; to use Fixture on your own calendar, sign in with Google. As this class project
+isn't verified, Google shows a warning and limits sign-ins. The showcase's no-sign-in demo is
+retired, so the screenshots show a made-up student.
