@@ -115,4 +115,4 @@ Researchers can let an agent search widely and show how many tests are behind ea
 
 ## Acknowledgments
 
-Thanks to Patrick Ohiomoba for mentoring us through the project, and to Pavlos Protopapas and the AC215 teaching staff for their guidance all semester.
+Thank you to Patrick Ohiomoba for mentoring us through the project, and to Pavlos Protopapas and the AC215 teaching staff for their guidance all semester.
