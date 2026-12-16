@@ -24,6 +24,7 @@ other-links:
     href: https://honestalpha.dev/demo
 resources:
   - app.mp4
+  - logo.svg
   - cover.jpg
 include-in-header:
   - file: style.html
@@ -54,43 +55,45 @@ Honest Alpha lets an AI agent choose what to test, and takes the testing and cou
 The agent writes down its hypotheses before it sees any results. A separate test service runs each test, counts it and sets the score needed to pass. Every test goes into an **append-only ledger**, where the agent can't edit or delete it.
 
 ```{=html}
+<figure class="ha" id="ha-flow" role="img" aria-label="You upload signals and stock returns by company and month. Honest Alpha tests each signal. You get the best predictors with their t-statistics: excess inventory 3.62 passes, warm weather 2.46 and freight cost 1.33 do not."><div class="io"><div class="cd"><p class="t">You upload</p><div class="tb"><span class="hd">Company</span><span class="hd">Month</span><span class="hd">Signals</span><span class="hd">Return</span><span></span><span></span><span class="sg"></span><span class="rt"></span><span></span><span></span><span class="sg"></span><span class="rt"></span><span></span><span></span><span class="sg"></span><span class="rt"></span><span></span><span></span><span class="sg"></span><span class="rt"></span></div><p>Signals and stock returns</p></div><div class="aw"><i></i></div><div class="hb"><img src="logo.svg" alt=""><b>Honest Alpha</b><p>Tests each signal</p></div><div class="aw"><i></i></div><div class="cd"><p class="t">You get</p><div class="ls"><div class="lh"><span>Predictor</span><span>t-stat</span></div><div class="ok"><span>Excess inventory</span><b>3.62</b><em>✓</em></div><div class="no"><span>Warm weather</span><b>2.46</b><em>✕</em></div><div class="no"><span>Freight cost</span><b>1.33</b><em>✕</em></div></div><p>The best predictors, scored</p></div></div></figure>
+```
+
+```{=html}
 <figure class="ha-clip"><video src="app.mp4" autoplay muted loop playsinline controls aria-label="The Honest Alpha app. The results page shows 11 tests, a bar of 2.84 and 1 finding, then opens the list of counted tests."></video><figcaption>The results page for the search below, recorded before its final check.</figcaption></figure>
 ```
+
+## Raising the bar
 
 Each signal gets a **t-statistic**, a score for how strong the evidence is. The score it needs to pass, which we call the bar, rises with every test. In this search of 120 clothing retailers, warm weather scores 2.46 and passes at first, but by the fourth test the bar is above it.
 
 Excess inventory scores 3.62 and stays above the bar, even after three follow-up tests bring the total to eleven. It then passes a one-time check on four and a half years of data the search never saw.
 
-```{=html}
-<figure class="ha" id="ha-bar" role="group" aria-label="Eight signals are tested one by one. The bar rises from 1.96 to 2.84 over eleven tests. Only excess inventory, at 3.62, stays above it."></figure>
-```
-
-## Raising the bar
-
-We raise the bar with the **Bonferroni correction**. At the usual bar of 1.96, twenty useless signals have a 64% chance of producing at least one false winner. Raising it to 3.02 brings that back to about 5%.
+We raise the bar with the **Bonferroni correction**. At the usual bar of 1.96, twenty unrelated, useless signals have a 64% chance of producing at least one false winner. Raising it to 3.02 brings that back to about 5%.
 
 ```{=html}
-<figure class="ha" id="ha-math" role="group" aria-label="Chance of at least one false alarm when no signal is real. With the bar fixed at 1.96 it climbs to 64% after twenty tests. With the rising bar it stays near 5%."></figure>
+<div class="ha-pair"><figure class="ha" id="ha-bar" role="group" aria-label="Eight signals are tested one by one. The bar rises from 1.96 to 2.84 over eleven tests. Only excess inventory, at 3.62, stays above it."></figure><figure class="ha" id="ha-math" role="group" aria-label="Chance of at least one false alarm when no signal is real. With the bar fixed at 1.96 it climbs to 64% after twenty tests. With the rising bar it stays near 5%."></figure></div>
 ```
 
 ## Recording every test
 
-Each test is saved to a PostgreSQL database before the agent sees its score. The database rejects any attempt by the app or the agent to change or delete it.
+An AI's report is its own account of what it did. Honest Alpha builds its record from **the actions themselves**. When the agent asks for a test, the test service runs it and saves it to a PostgreSQL database before the agent sees the score. The database rejects any attempt by the app or the agent to change or delete it.
 
-The count also carries over between searches. Each dataset gets an ID calculated from its stock returns. If a new agent uses the same returns a month later, even from a renamed file, the count continues where it stopped.
+That gives a research team three things:
+
+- **A complete count.** Every test is there, including the ones that failed. All 280 of our benchmark searches have one, against 37 when the agent worked alone.
+- **A count that lasts across searches.** Each dataset gets an ID calculated from its stock returns. If another agent uses the same returns a month later, even from a renamed file, the count continues where it stopped.
+- **A history they can search.** Each run also logs what the model was asked, what it answered and what was decided. With vector search over those logs, anyone can ask in plain words why a signal was dropped, before spending time on it again.
 
 ```{=html}
 <figure class="ha" id="ha-memory" role="img" aria-label="Two uploads of the same returns, a month apart and under different file names, get the same ID. The first search ran tests 1 to 11. The second starts at test 12, with a bar of 2.87."></figure>
 ```
-
-Every run also logs what the model was asked, what it answered and what was decided. Those logs can be indexed for vector search, so a team can find out months later why a signal was dropped before spending time on it again.
 
 ## Running the agent in a container
 
 The agent runs in its own container, with no stock returns and no connection to the database. Inside our system it can only reach the test service, so it can't skip the count or change how a test is scored. In our public demo, it has no internet access either. Every release checks these limits.
 
 ```{=html}
-<figure class="ha" id="ha-pods" role="img" aria-label="Four containers on Kubernetes. The web app can connect to the test service and the database. The AI agent can connect to the test service only; the database and web app are blocked. The test service can connect to the database. The database opens no connections."></figure>
+<figure class="ha" id="ha-sys" role="group" aria-label="Seven steps of a search. You upload a dataset to the web app and the latest months are locked. The agent gets signal names through a shared folder, and no returns. It sends test requests to the test service, which records each one in the database and replies with a score. Its connection to the database is blocked. The web app runs one final check."></figure>
 ```
 
 ## Testing it
