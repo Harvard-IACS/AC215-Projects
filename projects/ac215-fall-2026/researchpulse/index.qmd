@@ -18,6 +18,9 @@ other-links:
   - text: Code on GitHub
     icon: github
     href: https://github.com/jialingd/AC215_She-nonymous
+  - text: Demo video
+    icon: play-btn
+    href: https://youtu.be/DXzc9rxc1xY
 ---
 
 ## Problem
