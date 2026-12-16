@@ -11,7 +11,7 @@ author:
     github: librandon123
 categories: [LLM, Agent, Vector search, Kubernetes]
 image: cover.jpg
-image-alt: "Honest Alpha, bringing traceability to agentic financial research: the top five of eight signals, with one t-statistic above the bar of 2.84 after eleven tests."
+image-alt: "Honest Alpha. Alpha, or p-hacking? A table of eight predictors and their t-statistics, where only excess inventory, at 3.62, passed."
 other-links:
   - text: Try Honest Alpha
     icon: graph-up
@@ -24,7 +24,7 @@ other-links:
     href: https://honestalpha.dev/demo
 resources:
   - app.mp4
-  - hero.jpg
+  - cover.jpg
 include-in-header:
   - file: style.html
 include-after-body:
