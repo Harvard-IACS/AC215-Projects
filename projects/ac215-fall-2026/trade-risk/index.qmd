@@ -20,7 +20,7 @@ other-links:
     href: https://github.com/ChrisyzD/AC215_Trade_Risk
   - text: Demo video
     icon: play-btn
-    href: https://youtu.be/MgHGMmYLt4s
+    href: https://youtu.be/c1DiI65x6C8
 lightbox: true
 include-in-header:
   - text: |
