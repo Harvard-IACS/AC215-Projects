@@ -112,3 +112,7 @@ We froze the system, then tested it with two AI models. With the larger one, Hon
 Researchers can let an agent search widely and show how many tests are behind each result. Portfolio managers can check that record before they invest, without taking the AI's word for it.
 
 [Try Honest Alpha](https://honestalpha.dev), [watch the demo](https://honestalpha.dev/demo) or read the [documentation](https://honestalpha.dev/docs/).
+
+## Acknowledgments
+
+Thanks to Patrick Ohiomoba for mentoring us through the project, and to Pavlos Protopapas and the AC215 teaching staff for their guidance all semester.
