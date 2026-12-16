@@ -10,11 +10,14 @@ author:
   - name: Cora Guo
 categories: [Computer vision, LLM, RAG, Kubernetes, Healthcare]
 image: cover.jpg
-image-alt: "ArcTrac's tagline, Shoulder recovery you can measure, next to a figure drawn in points that raises one arm toward a 120 degree target inside a measuring circle."
+image-alt: "ArcTrac's tagline, Shoulder recovery you can measure, next to a figure drawn in points that raises one arm sideways to a 90 degree target inside a measuring circle."
 other-links:
   - text: Code on GitHub
     icon: github
     href: https://github.com/farita1699/AC215_ArcTrac
+  - text: Demo video
+    icon: play-btn
+    href: https://www.youtube.com/watch?v=gIICN_b5bLY
 ---
 
 ## Problem
@@ -62,7 +65,7 @@ The median error of the arm angle is 6.5 degrees against motion capture, and one
 
 ![The report of one recorded set: eight repetitions of a side raise, measured from the video.](session-report.png){fig-alt="Screenshot of a session report in ArcTrac. Measurements: peak angle 98 degrees against a target of 90 and a limit of 110, eight repetitions, recovery score 100 out of 100. Below, a chart of the shoulder angle through the recording, with each of the eight repetitions shaded and three of them marked in amber because a movement check needs attention."}
 
-The video follows a patient through one session: live coaching, the recorded set, the scored report, and a question to the assistant. It ends with the therapist's view of the same patient.
+The video opens with the problem and the design, then follows a patient through one session: live coaching, the recorded set, the scored report, and a question to the assistant. After the therapist's view of the same patient, it closes with our challenges.
 
 ArcTrac is a research prototype, not a medical device.
 
