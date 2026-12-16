@@ -55,9 +55,9 @@ Caregivers speak or type a short note, with an optional photo. BetterPaws turns 
 
 The hard part is telling whether a note is new, a repeat, a correction or a real disagreement. A newer note never silently overwrites an older one; disagreements go back to the people who reported them. To build and test this step, we wrote 13 simulated note histories by hand, with repeats, corrections and disagreements mixed in.
 
-Before a vet visit, a caregiver picks a date range and gets a report. Numbered citations link observations back to the original note, who wrote it and when, and unconfirmed items are listed separately. The report can also be downloaded as a PDF.
+Saved observations form a calendar-based history. Before a vet visit, caregivers select a date range and download a PDF report with numbered references to original notes, caregiver names and timestamps. Unconfirmed observations are listed separately.
 
-Each person has a role for each pet: owners manage the pet's profile and access, editors add and confirm notes, and viewers can read the record and saved reports. Owners invite people with a code, and a pet sitter's access can end with the trip.
+Owners manage pet profiles and invite caregivers by code. Editors contribute records and viewers read them. Access can expire when a pet sitter's trip ends.
 
 ![Another demo household: Mimi's health record and quick actions, viewed by Rita.](home.png){fig-alt="BetterPaws dashboard showing Mimi's profile and care plan, quick actions for recording a note, preparing a report and asking a question, and the care team."}
 
@@ -65,13 +65,13 @@ Each person has a role for each pet: owners manage the pet's profile and access,
 
 The **Ask** tab answers everyday questions with citations from 37 summaries of trusted public guides, such as the Cornell Feline Health Center's. Answers can also draw on the selected cat's confirmed health records.
 
-A diagnosis, a dose, a treatment change or an emergency should not get a chatbot treatment recommendation, so a screening step checks for these. An emergency gets an urgent message to contact a vet now. For the others, BetterPaws declines that part and still answers the general part where it can.
+Safety screening limits diagnosis, dosing and treatment advice, directs emergencies to a veterinarian, and preserves general information where appropriate.
 
-Other caregivers often have the most practical advice. The **Groups** tab recommends support groups that match your cat's condition, where you can trade tips with members. The **Newsletter** tab collects pet news near your ZIP code. Recalls and other important updates come first, then health news and local events, each linked to its source.
+The **Groups** tab recommends communities based on your cat's condition. The **Newsletter** filters news for relevance to pets and location, highlighting important recalls and health alerts alongside other news and events. Each story links to its source.
 
 ## Under the hood
 
-BetterPaws runs on Google Cloud, with Speech-to-Text for voice notes and Gemini to read notes and write answers. Its reconciliation agent compares extracted observations against the existing record to determine whether clarification is needed.
+BetterPaws runs on Google Cloud, using Speech-to-Text to transcribe voice notes and Gemini to extract structured health observations from everyday language. Its reconciliation agent compares incoming observations against existing records to distinguish new events, duplicates, corrections and conflicting information. Original notes, timestamps and caregiver attribution are preserved, allowing the system to generate traceable reports for veterinary visits.
 
 To answer care questions, the system combines keyword and semantic search over a library of veterinary resources, reranks the results, and passes relevant passages to Gemini. This approach, known as retrieval-augmented generation (RAG), provides evidence that users can trace back to its source. A trained classifier works alongside safety rules to screen care questions.
 
@@ -81,15 +81,19 @@ The application is deployed in containers on Google Kubernetes Engine. Changes a
 
 ## Does it work?
 
-Our original retrieval and safety evaluations compared BetterPaws with simpler approaches:
+We evaluated BetterPaws across observation extraction, record reconciliation, retrieval, answer quality and safety.
 
-| What we measured | Before | BetterPaws |
+| What we measured | Before | After |
 |---|---|---|
-| Right guide passage ranked first (32 test questions) | 59% (keyword search) | 81% |
-| Diagnosis, dosing and emergency questions caught (115) | 21% (rules alone) | 90% |
-| Ordinary questions refused by mistake (34) | 0% | 3% |
+| Correct note extraction (rule-based) | 78% | 84% |
+| Correct recording decisions (rule-based) | 69% | 76% |
+| Relevant veterinary passage ranked first | 59% | 81% |
+| Answers citing relevant sources | 45% | 85% |
+| Restricted medical questions detected | 21% | 90% |
 
-These are results from our project test sets, not clinical validation.
+On two held-out simulated households, the rule-based recording agent made 22 of 28 correct decisions before further tuning. The deployed application passed 103 browser tests across desktop and mobile, with over 70% line coverage in every backend container.
+
+These results come from project test sets rather than clinical validation.
 
 ## A clearer picture
 
