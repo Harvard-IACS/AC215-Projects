@@ -9,14 +9,14 @@ author:
     github: willsherwood7
 categories: [LLM, Agent, Kubernetes, MLOps]
 image: cover.jpg
-image-alt: "The Fixture dashboard for a made-up student: a greeting, a Needs you list of two emails awaiting a reply, the start of the Scheduling threads list, and the week's upcoming events."
+image-alt: "The Fixture logo and the line 'Scheduling replies, drafted for you', beside a calendar for December 15 to 17 with an 11:00 AM meeting confirmed on Wednesday and a reply draft that reads 'Wednesday at 11 works for me.'"
 other-links:
   - text: Code on GitHub
     icon: github
     href: https://github.com/dylantellado/fixture
   - text: Demo video
     icon: play-btn
-    href: https://github.com/dylantellado/fixture#readme
+    href: https://drive.google.com/file/d/1pte7w3wn9ru1YcwKZE0-ouV7kirtFLMG/view?usp=sharing
 ---
 
 ## The problem
