@@ -1,0 +1,91 @@
+---
+title: "Bridgewatch"
+subtitle: "An AI agent that reads upstream releases and opens the fix before your code breaks"
+description: >-
+  Developers spend hours reading changelogs to keep their code working with the SDKs it
+  depends on. Bridgewatch is a GitHub App that watches 20 popular SDKs, checks each new
+  release against your repository with a tool-using Gemini agent, and opens a pull
+  request with the fix only when your code is affected.
+author:
+  - name: Onyinye Okonkwo
+    github: onyinyeokonkwo3
+  - name: Matthew Chin
+    github: MatthewChin7
+  - name: Garland Catlette
+    github: garland342
+  - name: Anderson Carme
+    github: acarme
+  - name: Yahya Handulle
+    github: yhandulle
+categories: [LLM, AI agents, RAG, Kubernetes]
+image: cover.jpg
+image-alt: "Bridgewatch cover: the project name on a purple background next to a pull request diff that replaces pydantic's regex and dict calls with pattern and model_dump, with all checks passed."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/garland342/AC215_bridgewatch
+  - text: Demo video
+    icon: play-btn
+    href: https://drive.google.com/file/d/13sQlkUFNxfN5NMNpcJA_Y8bMcQtFEb0t/view?usp=sharing
+---
+
+## Problem
+
+A typical web app calls OpenAI, Stripe and libraries such as Pydantic and httpx, and each ships new releases every few weeks. Most releases are harmless, but some rename a parameter or remove a method, and the app breaks at the next upgrade, often in production.
+
+Tools like Dependabot tell you that a new version exists. They don't tell you whether it breaks *your* code, or how to fix it. A developer still has to read the release notes, search the codebase and write the change. Bridgewatch does that work, so teams can take security and bug fixes sooner instead of staying on old versions because upgrading feels risky.
+
+## Data
+
+All of Bridgewatch's data is public upstream material. An hourly pipeline polls PyPI, npm and GitHub releases for the 20 watched packages and downloads their changelogs, migration guides and API specifications (GitHub, Stripe and Twilio). It chunks each document, embeds it with `gemini-embedding-001` and stores it in PostgreSQL with pgvector, tagged with its package and version, so the agent searches the documentation for exactly the versions it compares. For very large specifications only the latest version is kept, and unchanged chunks reuse their stored embeddings. The documents come from the packages' own repositories and registries and are used under their published licenses.
+
+Our evaluation set of 19 small repositories, each labeled with the expected outcome and most with a test that proves the fix, is versioned with DVC in Cloud Storage.
+
+## Approach
+
+A developer installs the Bridgewatch GitHub App on a repository. Bridgewatch reads its dependency and lock files, then reviews the code when the repository connects, on every new upstream release, when a push adds an out-of-date package, and on demand from the dashboard. A review ends in one of three ways: a pull request with the fix if the code is affected, nothing posted if it isn't, or an issue when the agent can't decide. Bridgewatch never merges anything.
+
+The reviewer is a Gemini agent with tools rather than a single prompt, because a model's memory of an SDK is months out of date. Its upstream tools read the release notes between two versions, diff the SDK's source between tags, query the package registry and search the documentation index. Its repository tools list, read and search the code. It proposes each edit through a tool that checks it immediately, so a bad edit is corrected during the review instead of failing the whole run.
+
+Two things did not work. On its own, the model missed breaking changes and wrote incomplete fixes (see Results). Ingesting every version of the large API specifications took hours per run, so we keep only the latest.
+
+A separate worker scans connected repositories every five minutes against CVE, OSV, GitHub advisories and CISA KEV, and for serious findings with a fixed release it opens a draft pull request with the upgrade.
+
+![The Security findings dashboard groups advisories by repository and shows where scan coverage is incomplete.](security.png){fig-alt="Dashboard showing counts by priority and a coverage gap count. A completed demo scan lists three emergency findings and their review status."}
+
+## System architecture
+
+![Bridgewatch on Google Kubernetes Engine: GitHub events reach the webhook, an hourly pipeline detects releases, and each review runs as its own Kubernetes Job that opens the pull request.](architecture.png){fig-alt="Architecture diagram. Outside the cluster: GitHub, upstream package releases and the developer's repository. Inside a GKE Autopilot cluster: a webhook, an hourly pipeline CronJob (monitor, ingest, worker), review Jobs, an HTTPS Ingress for bridgewatch.dev, an API and a dashboard. Google Cloud services: a GCS bucket for shared state, Cloud SQL with pgvector, Vertex AI and Artifact Registry."}
+
+Everything runs on GKE Autopilot. A webhook receives GitHub App events and starts a review Job within seconds of an install. An hourly CronJob runs three containers in order: monitor, ingest and worker. A React dashboard and an API serve bridgewatch.dev behind one HTTPS Ingress. The infrastructure is defined in Pulumi. On every merge to `main`, GitHub Actions runs the tests, builds the four images, rolls them out to the cluster and checks the live site, authenticating with Workload Identity Federation instead of stored keys. The GitHub App mints one-hour tokens scoped to a single repository, so no personal tokens live in the cluster.
+
+## Results
+
+We ran each of 18 evaluation cases three times with the full agent and with the same Gemini model given no tools.
+
+| Metric | Baseline (model only) | Our system |
+|--------|----------|------------|
+| Correct decision (affected, not affected, or blocked) | 51/54 | 54/54 |
+| Correct fix on affected cases | 24/30 | 29/30 |
+| Case tests passing after the fix | 33/39 | 38/39 |
+| Time per review | 44 s | 72 s |
+
+## Demo
+
+![A review on the dashboard: the agent's report on the left, the proposed fix on the right.](review.png){fig-alt="Screenshot of a Bridgewatch review for httpx 0.27.2 to 0.29.0 and pydantic 1.10.13 to 2.14.4. The report explains that httpx removed the proxies parameter; the fix renames proxies to proxy and pydantic's regex to pattern."}
+
+The demo connects a meeting-notes app that pins old versions of httpx and Pydantic. Within minutes, the Bridgewatch bot opens a pull request with the fix, and the app's own tests pass on the new versions.
+
+![The bot's pull request on GitHub, which renames calls such as dict to model_dump across five files.](pull-request.png){fig-alt="Screenshot of a GitHub pull request by bridgewatch-ac-215 titled 'Bridgewatch: httpx 0.27.2 → 0.29.0, pydantic 1.10.13 → 2.14.4', showing changed lines in app.py."}
+
+## What we learned
+
+- Missing documentation hurt more than the model. The agent failed our hardest Pydantic case every time until we added Pydantic's migration guide; then it passed two runs out of three.
+- Time a source's ingestion before adding it. GitHub's API specification took over an hour to embed, so our hourly pipeline never finished and reviews stalled behind it.
+- Our first version opened an issue for every release, even when the change didn't touch the code. They quickly became noise, so now Bridgewatch posts only when the code is affected.
+- Many projects don't pin exact versions, so we had to read lock files, as well.
+
+
+## Acknowledgments
+
+We thank the AC215 teaching staff for their guidance throughout the course.
