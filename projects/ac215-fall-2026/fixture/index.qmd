@@ -29,7 +29,7 @@ AI assistants can already generate a polite reply. What they haven't earned is t
 ## What Fixture does
 
 Fixture handles the back-and-forth of scheduling emails, from the first reply to a meeting on your
-calendar. Sign in with Google and tell it what hours you want open and which events can never be move (like a recital or practice). The dashboard presents two lists: **Needs you**, emails awaiting your reply, each with a reason and a button that drafts one; and **Scheduling threads**, where each conversation stands (waiting on you, waiting on them, stalled, or a time agreed). Upcoming events and Fixture's activity are also included.
+calendar. Sign in with Google and tell it what hours you want open and which events can never be moved (like a recital or practice). The dashboard presents two lists: **Needs you**, emails awaiting your reply, each with a reason and a button that drafts one; and **Scheduling threads**, where each conversation stands (waiting on you, waiting on them, stalled, or a time agreed). Upcoming events and Fixture's activity are also included.
 
 ![The dashboard for a made-up student. Two emails need a reply (Fixture has already drafted one), a coffee chat with an agreed time is ready to approve, and the week's events are on the right.](blog_dashboard.png){fig-alt="Screenshot of the Fixture dashboard for a made-up student, Maya. A banner greets her and says 2 emails need attention, with an Ask Fixture button. The Needs you list shows two emails: an interview request with a Draft reply button, and an internship call whose reply is waiting in Gmail drafts. The Scheduling threads list shows each conversation's stage, one marked Time agreed and ready to approve. Upcoming events for the week are on the right."}
 
@@ -48,7 +48,7 @@ Gemini, Google's AI language model, reads and drafts. Ordinary code, which behav
 
 ![What happens to a new email. The web app reads your inbox and calendar; the classifier labels the email; the drafter returns a checked reply (or the reason it couldn't), which goes to Gmail drafts; the tracker follows the thread. Nothing reaches your calendar until you approve it.](live_email_flow.png){fig-alt="Diagram. The Gmail inbox, Calendar free/busy and the user's rules feed the web app. The web app sends the email and thread to the classifier, which returns a label; sends the thread, busy times and rules to the drafter, which returns a checked draft or a reason, saved to Gmail drafts; and sends the same to the tracker, which returns the thread's stage and a checked event. A Calendar event is created only after the user approves it."}
 
-A *classifier* has Gemini label each email, for example "proposed times" or "nothing to do". For a reply, the *drafter* checks for your free slots using code; Gemini may only choose from them, and a another verifier compares every date and time in the text with them. If there's a mismatch, the drafter is allowed to try once more, then give up instead of presenting an unchecked draft. Answers using the LLM chat functionality get the same treatment: one whose dates and times all match what Fixture looked up earns a ✓ Checked badge.
+A *classifier* has Gemini label each email, for example "proposed times" or "nothing to do". For a reply, the *drafter* checks for your free slots using code; Gemini may only choose from them, and another verifier compares every date and time in the text with them. If there's a mismatch, the drafter is allowed to try once more, then give up instead of presenting an unchecked draft. Answers using the LLM chat functionality get the same treatment: one whose dates and times all match what Fixture looked up earns a ✓ Checked badge.
 
 ![Ask Fixture, with the same made-up account. Every date and time in the answer was found in the calendar Fixture looked up, so it is marked ✓ Checked.](blog_chat.png){fig-alt="Screenshot of the Ask Fixture chat. The question 'When am I free for a 45-minute interview next Monday?' is answered with two free windows on Monday, December 21 and two suggested slots, followed by a green Checked badge and a link to show 2 sources."}
 
@@ -70,7 +70,7 @@ Every change is tested automatically with CI/CD: style rules, unit tests coverin
 
 We tested on generated data, not real inboxes: twelve fictional students and about 950 emails with
 known labels. On the two held-out students, the classifier gets every label right and catches 49 of
-51 emails that need a reply. Users can go through their email and see what certain emails were classified. In 16 drafting scenarios, all 29 times Fixture offered or accepted
+51 emails that need a reply. Users can go through their email and see how certain emails were classified. In 16 drafting scenarios, all 29 times Fixture offered or accepted
 passed an independent re-check, as did all six meetings the tracker proposed.
 
 The biggest lesson was how to responsibly use a stateless LLM. A language model reads a messy thread and writes a friendly reply well, but it can't be trusted to calculate free time. So we kept its job narrow (read, label, choose among options we computed) and made every claim it produces checkable in code. Writing the rules themselves helped better harness the model: on held-out emails, a plain prompt flagged 8 as needing a reply when they didn't; ours flagged one.
