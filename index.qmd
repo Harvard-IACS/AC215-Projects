@@ -11,6 +11,7 @@ listing:
     contents: "projects/*-fall-2026/*/index.qmd"             # latest
     type: grid
     grid-columns: 3
+    page-size: 24   # at most 3 pages up to 72 projects, so no page number hides behind "..."
     sort: title
     fields: [image, title, author, description, categories]
   - id: past-terms
