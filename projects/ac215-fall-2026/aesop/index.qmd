@@ -15,9 +15,6 @@ categories: [LLM, Fine-tuning, RAG, Kubernetes]
 image: cover.jpg
 image-alt: "The Aesop logo and the words Any book, at your level, beside a chapter of Pride and Prejudice rewritten at B1 and a word card that explains the word carriage."
 other-links:
-  - text: Code on GitHub
-    icon: github
-    href: https://github.com/lbyng/AC215_AnyBookAtYourLevel
   - text: Demo video
     icon: play-btn
     href: https://www.youtube.com/watch?v=PtKRWTgrabA
