@@ -1,5 +1,6 @@
 ---
 title: "BrickedUp"
+award: "🧀🧀 2 Cheeses"
 subtitle: "Name any building and get a LEGO kit that actually stands up"
 description: "Name any building and BrickedUp turns it into a LEGO model you can actually build. Claude or our own fine-tuned Qwen describes the building, and a deterministic compiler turns that description into real parts and checks every brick, so the model stands up and comes with step-by-step instructions."
 author:

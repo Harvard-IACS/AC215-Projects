@@ -1,5 +1,6 @@
 ---
 title: "Docent"
+award: "🧀 1 Cheese"
 subtitle: "An AI study companion that finds every place your course taught an idea, and takes you straight there"
 description: "Course material is scattered across lecture videos, slides, notes, problem sets and forum posts. Docent answers a student's question from all five, with every point linked to the exact slide, page or video minute, and tracks what each student has mastered."
 author:

@@ -1,5 +1,6 @@
 ---
 title: "Rumi"
+award: "🧀 1 Cheese"
 subtitle: "Today’s hottest signals, without the clutter, picked for you."
 description: "Hundreds of machine learning papers appear on arXiv every day. Rumi places each day's papers and each researcher on one similarity map, and gives every researcher a front page of the papers closest to their work."
 author:

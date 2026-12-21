@@ -1,5 +1,6 @@
 ---
 title: "Triage"
+award: "🧀🧀 2 Cheeses"
 subtitle: "Matching patients to clinical trials, one explained criterion at a time"
 description: "Clinical trial coordinators screen patients against thousands of trials by hand. Triage splits every trial's eligibility text into single criteria, tags each with a fine-tuned small model, and returns a patient's top 3 breast cancer trials with a verdict and reason for every criterion."
 author:

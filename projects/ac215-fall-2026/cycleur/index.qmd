@@ -1,5 +1,6 @@
 ---
 title: "Cycleur"
+award: "🧀🧀🧀 3 Cheeses"
 subtitle: "Tell Cycleur the scenery you want to see, and it will plan your route."
 description: "Cycling apps give you the fastest route, not the one you'd enjoy. Cycleur reads the scenery of every street from satellite images. Describe your ride in one sentence, and it plans a route to match."
 author:

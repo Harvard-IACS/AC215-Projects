@@ -1,5 +1,6 @@
 ---
 title: "ATLAS"
+award: "🧀🧀 2 Cheeses"
 subtitle: "Find your website's breaking point before your users do: ask in plain English, and AI agents plan, run and explain the tests."
 description: >-
   Load testing a website is slow, expert work, so most teams skip it and find their limits on launch day.

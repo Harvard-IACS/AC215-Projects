@@ -2,6 +2,7 @@
 # Copy this folder to projects/<course-term>/<your-project>/ and fill in every field.
 # The check on your pull request fails while any YOUR-... placeholder is left.
 title: "Hall Monitor"
+award: "🧀 1 Cheese"
 subtitle: "Making City Hall Meetings Searchable"
 # Two or three sentences. This text appears on your project card.
 description: "One Cambridge City Council meeting ran eight hours long. These are dense meetings where not much happens, until it does. This site downloads city council meetings, analyzes them, creates story leads for journalists, and shows a vocal intensity graph of each meeting to help people find the moments that might be most interesting."

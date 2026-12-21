@@ -1,5 +1,6 @@
 ---
 title: "Poisson"
+award: "🧀 1 Cheese"
 subtitle: "Know your catch. Know the rules."
 description: "Snap a photo of a fish and Poisson identifies the species, works out where it was caught, and explains the fishing regulations that apply there, citing the official documents."
 author:

@@ -2,6 +2,7 @@
 # Copy this folder to projects/<course-term>/<your-project>/ and fill in every field.
 # The check on your pull request fails while any YOUR-... placeholder is left.
 title: "Earthgrep"
+award: "🧀🧀🧀 3 Cheeses"
 subtitle: "A search engine for Earth"
 # Two or three sentences. This text appears on your project card.
 description: "Search for anything you can see from above, like “solar farms in Estonia” or “deforestation in Quebec”, and get back a map of every match."

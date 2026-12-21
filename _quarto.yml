@@ -56,6 +56,15 @@ format:
       - _partials/title-metadata.html
     include-in-header:
       - text: '<meta name="robots" content="noindex">'  # keeps search engines out; delete once the first projects are published
+    include-after-body:
+      # Cheese awards on cards: mark cards with an award, drop the empty award row on the rest.
+      - text: |
+          <script>
+          document.querySelectorAll(".quarto-grid-item td.award").forEach(function (td) {
+            if (td.textContent.replace(/\u00a0/g, "").trim()) td.classList.add("has-award");
+            else td.closest("table").remove();
+          });
+          </script>
     language:
       other-links-title: "Project links"
       listing-page-no-matches: "No project pages to show."

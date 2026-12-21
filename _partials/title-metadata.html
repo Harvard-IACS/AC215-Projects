@@ -5,6 +5,9 @@ $-- show no metadata. Students never edit this file.
 $--   author fields: name, github (username), linkedin (the part after linkedin.com/in/)
 $--   term, course-url and date: projects/<course-term>/_metadata.yml
 $if(by-author)$
+$if(award)$
+<p class="project-award">$award$ award</p>
+$endif$
 <div class="quarto-title-meta project-meta">
   <div>
     <div class="quarto-title-meta-heading">Team</div>

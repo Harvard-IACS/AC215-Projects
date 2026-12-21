@@ -4,29 +4,24 @@ subtitle: "Production ML and LLM systems that students designed, built and deplo
 title-block-banner: true
 page-layout: full
 toc: false
-# Each new term, change the three lines marked "latest" (fall-2026 -> fall-2027) and replace the
-# featured projects with that term's picks. scripts/check_projects.py fails if a featured page is missing.
+# Each new term, change the three lines marked "latest" (fall-2026 -> fall-2027) and update the awards.
 latest-term: "Fall 2026"                                     # latest
 listing:
-  - id: featured
-    contents:   # staff picks, shown in this order
-      - projects/ac215-fall-2026/undersigned/index.qmd
-      - projects/ac215-fall-2026/honest-alpha/index.qmd
-      - projects/ac215-fall-2026/aesop/index.qmd
-      - projects/ac215-fall-2026/reminisce/index.qmd
-      - projects/ac215-fall-2026/careonex/index.qmd
-      - projects/ac215-fall-2026/telepath/index.qmd
+  - id: awards   # projects with "award" in their front matter, most cheeses first
+    contents: "projects/*-fall-2026/*/index.qmd"             # latest
+    include:
+      award: "*"
     type: grid
     grid-columns: 3
-    sort: false   # keep the order above
-    fields: [image, title, author, description]
+    sort: ["award desc", "title"]
+    fields: [image, title, author, description, award]
   - id: latest-term
     contents: "projects/*-fall-2026/*/index.qmd"             # latest
     type: grid
     grid-columns: 3
-    page-size: 24   # at most 3 pages up to 72 projects, so no page number hides behind "..."
-    sort: title
-    fields: [image, title, author, description, categories]
+    page-size: 200   # one page, so every project shows
+    sort: title      # alphabetical
+    fields: [image, title, author, description, categories, award]
   - id: past-terms
     contents:
       - "projects/*/index.qmd"
@@ -37,12 +32,12 @@ listing:
     fields: [title, description]
 ---
 
-## Featured projects
+## Cheese awards
 
-::: {#featured}
+::: {#awards}
 :::
 
-## Latest term: {{< meta latest-term >}}
+## All projects: {{< meta latest-term >}}
 
 ::: {#latest-term}
 :::

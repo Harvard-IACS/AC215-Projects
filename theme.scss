@@ -187,3 +187,32 @@ section:has(> #listing-featured):not(:has(.quarto-grid-item)) {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+// Cheese awards: "award" in a project's front matter, e.g. award: "🧀🧀🧀 3 Cheeses".
+// Shown above the team in the project header (_partials/title-metadata.html) and as a
+// pill on the project's card (the "award" listing field). Quarto fills the card cell
+// with &nbsp; when a project has no award, so a script in _quarto.yml marks the real
+// ones .has-award and removes the empty rows.
+.project-award,
+.quarto-grid-item td.award.has-award {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: #fff4cc;
+  border: 1px solid #f0c94a;
+  color: #5c4300;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.project-award {
+  margin: 0.75rem 0 0;
+}
+
+.quarto-grid-item table.card-other-values {
+  margin-top: 0.5rem;
+}
+
+.quarto-grid-item table.card-other-values td:first-child {
+  display: none;
+}

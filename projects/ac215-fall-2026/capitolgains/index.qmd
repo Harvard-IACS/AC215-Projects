@@ -1,5 +1,6 @@
 ---
 title: "CapitolGains"
+award: "🧀🧀 2 Cheeses"
 subtitle: "House stock trades, matched to the companies behind them"
 description: "CapitolGains turns House stock trade disclosures, including scanned PDFs, into a searchable app. A fine-tuned model matches each trade to its company, and a question box answers with citations to SEC filings and the original reports."
 author:

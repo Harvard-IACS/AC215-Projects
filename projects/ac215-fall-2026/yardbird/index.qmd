@@ -1,5 +1,6 @@
 ---
 title: "Yardbird"
+award: "🧀🧀🧀 3 Cheeses"
 subtitle: "Doomscroll every Harvard event in one feed that learns what you like"
 description: "Harvard's events are scattered across dozens of websites, so students miss stuff they'd love. Yardbird puts them all in one TikTok-style feed that learns each student's taste and explains every pick, plus a chat assistant, a morning email and a WhatsApp bot."
 author:

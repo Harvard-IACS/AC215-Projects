@@ -8,7 +8,7 @@ listing:
   grid-columns: 3
   page-size: 24   # at most 3 pages up to 72 projects, so no page number hides behind "..."
   sort: title
-  fields: [image, title, author, description, categories]
+  fields: [image, title, author, description, categories, award]
   categories: true
   filter-ui: true
   sort-ui: false
