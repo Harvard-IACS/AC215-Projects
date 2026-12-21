@@ -38,8 +38,8 @@ website:
             target: _blank
       - text: About
         href: about.qmd
-      - text: How to submit
-        href: submit.qmd
+      - text: Course website
+        href: https://harvard-iacs.github.io/2026-AC215/
     right:
       - icon: github
         href: https://github.com/Harvard-IACS/AC215-Projects

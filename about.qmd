@@ -2,11 +2,7 @@
 title: "About"
 ---
 
-This site collects the final projects from **AC215, MLOps and LLMOps: Production AI Systems** at the Harvard John A. Paulson School of Engineering and Applied Sciences, and from **CSCI E-115**, its Harvard Extension School section. In the course, teams take a machine learning or LLM application from a prototype to a deployed system: data pipelines, training and fine-tuning, containers, Kubernetes, and CI/CD.
-
-## How projects get here
-
-Each team writes one page about its project and submits it as a pull request to the site's GitHub repository. The teaching staff review each page and merge it, and the site updates a few minutes later. The [How to submit](submit.qmd) page lists the steps.
+This site collects the final projects from **AC215, MLOps and LLMOps: Production AI Systems** at the Harvard John A. Paulson School of Engineering and Applied Sciences, and from **CSCI E-115**, its Harvard Extension School section, and is part of the [AC215 course website](https://harvard-iacs.github.io/2026-AC215/). In the course, teams take a machine learning or LLM application from a prototype to a deployed system: data pipelines, training and fine-tuning, containers, Kubernetes, and CI/CD.
 
 ## Credit
 
