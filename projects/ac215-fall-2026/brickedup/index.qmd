@@ -82,8 +82,6 @@ The app runs on **Google Kubernetes Engine**, defined as code with **Pulumi**. U
 
 BrickedUp takes something that previously required weeks of manual CAD work and reduces it to minutes. More interestingly, it shows a pattern that generalises well beyond LEGO. Anywhere there is a hard constraint that a model cannot be trusted to respect, let the model supply the taste, and let something boring and exact have the final word.
 
-Open **[the app](https://8-232-61-217.sslip.io)**, name a building, and build it.
-
 ---
 
 ***Acknowledgments***
