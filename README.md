@@ -7,8 +7,7 @@ every pull request, and publishes the site to GitHub Pages after each merge to `
 Site: <https://harvard-iacs.github.io/AC215-Projects/>
 
 The site starts with Fall 2026. Projects from 2021 to 2025 stay on the IACS publication
-on Medium, linked from the *Projects* menu and the home page. A `noindex` tag keeps
-search engines out until launch (see *Launch*).
+on Medium, linked from the *Projects* menu and the home page.
 
 Students: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -96,14 +95,6 @@ path under the `featured` listing in the home page `index.qmd`, and appear in th
 (`sort: false`). To change them, edit that list, then run `python3 scripts/check_projects.py`
 before pushing. A push to `main` publishes without the check, and Quarto leaves out a card
 whose path does not exist without a warning.
-
-## Launch
-
-After grading, once teams have shut down the live services their pages link to, delete the
-robots `noindex` line in `_quarto.yml` so search engines can list the site. Search-engine
-crawlers follow the links on every page, so an app that is still running would get their
-requests, and its team would pay for them. Then, optionally, add the site to Google Search
-Console and submit `sitemap.xml`, which Quarto builds from `site-url`.
 
 ## Why it is built this way
 

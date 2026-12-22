@@ -4,3 +4,7 @@
 term: "AC215 Fall 2026"
 course-url: https://harvard-iacs.github.io/2026-AC215/
 date: 2026-12-14
+format:
+  html:
+    include-in-header:
+      - text: '<meta name="robots" content="nofollow">'  # search engines can list these pages, but are asked not to follow their links

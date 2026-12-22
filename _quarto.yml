@@ -54,8 +54,6 @@ format:
     toc: true
     template-partials:
       - _partials/title-metadata.html
-    include-in-header:
-      - text: '<meta name="robots" content="noindex">'  # keeps search engines out; delete once the first projects are published
     include-after-body:
       # Cheese awards on cards: mark cards with an award, drop the empty award row on the rest.
       - text: |
