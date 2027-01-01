@@ -4,6 +4,12 @@ subtitle: "Production ML and LLM systems that students designed, built and deplo
 title-block-banner: true
 page-layout: full
 toc: false
+# Google Search Console reads this tag to confirm that we own the site. Keep it: Google checks
+# for it again from time to time, and our access ends if it is gone.
+format:
+  html:
+    include-in-header:
+      - text: '<meta name="google-site-verification" content="3ad7SH7UL24Hr3aFwQIbG4xikV88UpD3VdGbIlf6-zM" />'
 # Each new term, change the three lines marked "latest" (fall-2026 -> fall-2027) and update the awards.
 latest-term: "Fall 2026"                                     # latest
 listing:
