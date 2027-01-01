@@ -23,6 +23,11 @@ other-links:
   - text: Demo video
     icon: play-btn
     href: https://example.com/docket/demo-video
+# For this example only, do not copy to a project page: keeps the fictional project out of search results.
+format:
+  html:
+    include-in-header:
+      - text: '<meta name="robots" content="noindex">'
 ---
 
 ::: {.callout-note}
